@@ -13919,11 +13919,3 @@ Returns
 ()
 
 This method removes a tag from an instance. It will not throw an error if the object does not have the tag. Successfully removing a tag will fire a signal created by [CollectionService:GetInstanceRemovedSignal()](https://create.roblox.com/docs/reference/engine/classes/CollectionService#GetInstanceRemovedSignal) with the given tag.
-
-Note that when tagging an instance, it's common...
-
-──────── [TRUNCATED] ────────
-Showing 33,517 chars (head) + 11,244 chars (tail) of 50,000 total clean characters.
-Full text saved to: ~/.hermes/profiles/0c57620ed75eb45fea695d30e306d8442ddb35928dfcda81a18a2aa49d996d19/cache/web/create.roblox.com-e452dccf37.md
-To read the omitted middle: read_file path="~/.hermes/profiles/0c57620ed75eb45fea695d30e306d8442ddb35928dfcda81a18a2aa49d996d19/cache/web/create.roblox.com-e452dccf37.md" offset=622 limit=200  (the file is the complete page; raise/lower offset to page through it).
-─────────────────────────────
