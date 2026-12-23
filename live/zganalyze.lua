@@ -6,6 +6,13 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local LocalPlayer = Players.LocalPlayer
 
+local CFG = (typeof(getgenv) == "function" and getgenv().ZG_CFG) or {}
+local CFG_RECON = CFG.recon ~= false
+local CFG_SPY_OUT = CFG.spy_out ~= false
+local CFG_BIND_IN = tonumber(CFG.bind_incoming) or 60
+local CFG_POLL = tonumber(CFG.poll) or 5
+local CFG_CMD = CFG.cmd ~= false
+
 if getgenv().ZG_BRIDGE_LOADED then
     warn("[ZG-Bridge] sudah jalan, skip")
     return
@@ -171,6 +178,10 @@ local function setupHooks()
             push(CONSOLE, tostring(mtype) .. "|" .. msg, 100)
         end)
     end)
+    if not CFG_SPY_OUT then
+        warn("[ZG-Bridge] spy_out=off (stealth)")
+        return
+    end
     safe("namecall-hook", function()
         if not hookmetamethod then
             warn("[ZG-Bridge] hookmetamethod tidak ada, spy keluar nonaktif")
@@ -229,18 +240,84 @@ local function teleLoop()
         safe("telemetry-post", function()
             httpPostJson(BRIDGE .. "/zg/telemetry", encode(telemetry()))
         end)
-        task.wait(5)
+        task.wait(CFG_POLL)
     end
 end
 
-setupHooks()
-local info, remotes = doRecon()
-for _, r in ipairs(remotes) do
-    bindRemoteByPath(r.name)
+local function antiAdonis()
+    if not (getgc and setthreadidentity and hookfunction and getrenv and newcclosure) then
+        warn("[ZG-Bridge] anti-adonis: executor kurang globals, skip")
+        return
+    end
+    safe("anti-adonis", function()
+        local _d = false
+        local _x, _y
+        setthreadidentity(2)
+        for _, v in getgc(true) do
+            if typeof(v) == "table" then
+                local a = rawget(v, "Detected")
+                local b = rawget(v, "Kill")
+                if typeof(a) == "function" and not _x then
+                    _x = a
+                    hookfunction(_x, function(c, f, n)
+                        if c ~= "_" and _d then
+                            print("[ZG-Bridge] adonis flagged | " .. tostring(c) .. " | " .. tostring(f))
+                        end
+                        return true
+                    end)
+                end
+                if rawget(v, "Variables") and rawget(v, "Process") and typeof(b) == "function" and not _y then
+                    _y = b
+                    hookfunction(_y, function(f)
+                        if _d then
+                            print("[ZG-Bridge] adonis tried to kill: " .. tostring(f))
+                        end
+                    end)
+                end
+            end
+        end
+        if _x then
+            local _oinfo = getrenv().debug.info
+            hookfunction(getrenv().debug.info, newcclosure(function(...)
+                local a, f = ...
+                if a == _x then
+                    return coroutine.yield(coroutine.running())
+                end
+                return _oinfo(...)
+            end))
+        end
+        setthreadidentity(7)
+        print("[ZG-Bridge] anti-adonis armed | Detected=" .. tostring(_x ~= nil) .. " Kill=" .. tostring(_y ~= nil))
+    end)
 end
-print("[ZG-Bridge] ready | executor: " .. tostring(info.executor) .. " | remotes: " .. tostring(info.remoteCount))
-safe("hello", function()
-    httpPostJson(BRIDGE .. "/zg/telemetry", encode({ type = "hello", info = info, remotes = remotes }))
-end)
-task.spawn(cmdLoop)
-task.spawn(teleLoop)
+
+local main = {}
+function main.run()
+    if CFG.adonis ~= false then
+        antiAdonis()
+    end
+    setupHooks()
+    local info, remotes = { remoteCount = 0, executor = "n/a", recon = CFG_RECON }, {}
+    if CFG_RECON then
+        local i2, r2 = doRecon()
+        info, remotes = i2, r2
+        local idx = 0
+        for _, r in ipairs(remotes) do
+            idx = idx + 1
+            if idx >= CFG_BIND_IN then break end
+            bindRemoteByPath(r.name)
+        end
+    else
+        warn("[ZG-Bridge] recon=off (stealth) — tunggu cmd dari agent")
+    end
+    print("[ZG-Bridge] ready | executor: " .. tostring(info.executor) .. " | remotes: " .. tostring(info.remoteCount))
+    safe("hello", function()
+        httpPostJson(BRIDGE .. "/zg/telemetry", encode({ type = "hello", cfg = { recon = CFG_RECON, spy_out = CFG_SPY_OUT, bind_in = CFG_BIND_IN, poll = CFG_POLL }, info = info, remotes = remotes }))
+    end)
+    if CFG_CMD then
+        task.spawn(cmdLoop)
+    end
+    task.spawn(teleLoop)
+end
+
+safe("main", main.run)
