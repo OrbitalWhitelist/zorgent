@@ -7873,23 +7873,342 @@ This event has been superseded by [PreSimulation](https://create.roblox.com/docs
 
 
 ---
-# SOURCE: https://create.roblox.com/docs/reference/engine/libraries/task [curl]
+# SOURCE: https://create.roblox.com/docs/reference/engine/libraries/task [web_extract clean]
 ---
-- 
-- 
-- 
-- task | Documentation - Roblox Creator Hub
-- 
-- 
-- 
-- 
-- .web-blox-css-mui-rfnosa{box-sizing:border-box;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;}.web-blox-css-mui-1h2q8ec{display:-webkit-inline-box;display:-webkit-inline-flex;display:-ms-inline-flexbox;display:inline-flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0;border:0;margin:0;border-radius:0;padding:0;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;-webkit-text-decoration:none;text-decoration:none;color:inherit;text-align:center;-webkit-flex:0 0 auto;-ms-flex:0 0 auto;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;overflow:visible;color:#F9F9F9;-webkit-transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;color:#E5E5E6;}.web-blox-css-mui-1h2q8ec::-moz-focus-inner{border-style:none;}.web-blox-css-mui-1h2q8ec.Mui-disabled{pointer-events:none;cursor:default;}@media print{.web-blox-css-mui-1h2q8ec{-webkit-print-color-adjust:exact;color-adjust:exact;}}.web-blox-css-mui-1h2q8ec:hover{background-color:rgba(249, 249, 249, 0.08);}@media (hover: none){.web-blox-css-mui-1h2q8ec:hover{background-color:transparent;}}.web-blox-css-mui-1h2q8ec:hover{background-color:rgba(229, 229, 230, 0.08);}@media (hover: none){.web-blox-css-mui-1h2q8ec:hover{background-color:transparent;}}.web-blox-css-mui-1h2q8ec.Mui-disabled{background-color:transparent;color:#A1A2A5;}.web-blox-css-mui-12kqpzp{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;width:1em;height:1em;display:inline-block;fill:currentColor;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;-webkit-transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;font-size:1.5rem;font-size:20px;}.web-blox-css-mui-1de74pe{margin:0;font:inherit;color:inherit;}.web-blox-css-mui-1d3bbye{box-sizing:border-box;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-flex-wrap:wrap;-webkit-flex-wrap:wrap;-ms-flex-wrap:wrap;flex-wrap:wrap;width:100%;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;}.web-blox-css-mui-15czyba{display:-webkit-inline-box;display:-webkit-inline-flex;display:-ms-inline-flexbox;display:inline-flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0;border:0;margin:0;border-radius:0;padding:0;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;-webkit-text-decoration:none;text-decoration:none;color:inherit;text-align:center;-webkit-flex:0 0 auto;-ms-flex:0 0 auto;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;overflow:visible;color:#F9F9F9;-webkit-transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;color:#1446FF;padding:5px;font-size:1.125rem;}.web-blox-css-mui-15czyba::-moz-focus-inner{border-style:none;}.web-blox-css-mui-15czyba.Mui-disabled{pointer-events:none;cursor:default;}@media print{.web-blox-css-mui-15czyba{-webkit-print-color-adjust:exact;color-adjust:exact;}}.web-blox-css-mui-15czyba:hover{background-color:rgba(249, 249, 249, 0.08);}@media (hover: none){.web-blox-css-mui-15czyba:hover{background-color:transparent;}}.web-blox-css-mui-15czyba:hover{background-color:rgba(20, 70, 255, 0.08);}@media (hover: none){.web-blox-css-mui-15czyba:hover{background-color:transparent;}}.web-blox-css-mui-15czyba.Mui-disabled{background-color:transparent;color:#A1A2A5;}.web-blox-css-mui-t2tbpp{margin:0;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;border-width:0;border-style:solid;border-color:#313339;border-bottom-width:thin;}.web-blox-css-mui-171y8j2-Typography-body2{display:table;width:100%;border-collapse:collapse;border-spacing:0;}.web-blox-css-mui-171y8j2-Typography-body2 caption{font-family:'Builder Sans',Helvetica,Arial,san-serif;font-weight:400;font-style:normal;font-size:14px;line-height:140%;padding:16px;color:#BBBCBE;text-align:left;caption-side:bottom;}.web-blox-css-mui-1xnox0e{display:table-row-group;}.web-blox-css-mui-1yxg7hz{color:inherit;display:table-row;vertical-align:middle;outline:0;}.web-blox-css-mui-1yxg7hz.MuiTableRow-hover:hover{background-color:rgba(255, 255, 255, 0.08);}.web-blox-css-mui-1yxg7hz.Mui-selected{background-color:rgba(20, 70, 255, 0.16);}.web-blox-css-mui-1yxg7hz.Mui-selected:hover{background-color:rgba(20, 70, 255, 0.24);}.web-blox-css-mui-494ca7-Typography-body2{font-family:'Builder Sans',Helvetica,Arial,san-serif;font-weight:400;font-style:normal;font-size:14px;line-height:140%;display:table-cell;vertical-align:inherit;border-bottom:1px solid rgba(15, 16, 18, 1);text-align:left;padding:16px;color:#FFFFFF;}.web-blox-css-mui-1hl50pr-Typography-body1{margin:0;font-family:'Builder Sans',Helvetica,Arial,san-serif;font-weight:400;font-style:normal;font-size:16px;line-height:140%;color:#1446FF;-webkit-text-decoration:none;text-decoration:none;}.web-blox-css-mui-1hl50pr-Typography-body1:hover{-webkit-text-decoration:underline;text-decoration:underline;}.web-blox-css-mui-czl1cb{margin:0;font:inherit;color:#1446FF;-webkit-text-decoration:none;text-decoration:none;}.web-blox-css-mui-czl1cb:hover{-webkit-text-decoration:underline;text-decoration:underline;}.web-blox-css-mui-c4sutr{height:auto;overflow:visible;-webkit-transition:height 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:height 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;}.web-blox-css-mui-hboir5{display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;width:100%;}.web-blox-css-mui-8atqhb{width:100%;}.web-blox-css-mui-172z67l{display:-webkit-inline-box;display:-webkit-inline-flex;display:-ms-inline-flexbox;display:inline-flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0;border:0;margin:0;border-radius:0;padding:0;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;-webkit-text-decoration:none;text-decoration:none;color:inherit;text-align:center;-webkit-flex:0 0 auto;-ms-flex:0 0 auto;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;overflow:visible;color:#F9F9F9;-webkit-transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;padding:5px;font-size:1.125rem;}.web-blox-css-mui-172z67l::-moz-focus-inner{border-style:none;}.web-blox-css-mui-172z67l.Mui-disabled{pointer-events:none;cursor:default;}@media print{.web-blox-css-mui-172z67l{-webkit-print-color-adjust:exact;color-adjust:exact;}}.web-blox-css-mui-172z67l:hover{background-color:rgba(249, 249, 249, 0.08);}@media (hover: none){.web-blox-css-mui-172z67l:hover{background-color:transparent;}}.web-blox-css-mui-172z67l.Mui-disabled{background-color:transparent;color:#A1A2A5;}.web-blox-css-mui-3re4kf{box-sizing:border-box;margin:0;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;-webkit-flex-basis:auto;-ms-flex-preferred-size:auto;flex-basis:auto;-webkit-box-flex:0;-webkit-flex-grow:0;-ms-flex-positive:0;flex-grow:0;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;max-width:none;width:auto;}@media (min-width:361px){.web-blox-css-mui-3re4kf{-webkit-flex-basis:auto;-ms-flex-preferred-size:auto;flex-basis:auto;-webkit-box-flex:0;-webkit-flex-grow:0;-ms-flex-positive:0;flex-grow:0;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;max-width:none;width:auto;}}@media (min-width:601px){.web-blox-css-mui-3re4kf{-webkit-flex-basis:auto;-ms-flex-preferred-size:auto;flex-basis:auto;-webkit-box-flex:0;-webkit-flex-grow:0;-ms-flex-positive:0;flex-grow:0;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;max-width:none;width:auto;}}@media (min-width:1141px){.web-blox-css-mui-3re4kf{-webkit-flex-basis:auto;-ms-flex-preferred-size:auto;flex-basis:auto;-webkit-box-flex:0;-webkit-flex-grow:0;-ms-flex-positive:0;flex-grow:0;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;max-width:none;width:auto;}}@media (min-width:1521px){.web-blox-css-mui-3re4kf{-webkit-flex-basis:auto;-ms-flex-preferred-size:auto;flex-basis:auto;-webkit-box-flex:0;-webkit-flex-grow:0;-ms-flex-positive:0;flex-grow:0;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;max-width:none;width:auto;}}@media (min-width:1921px){.web-blox-css-mui-3re4kf{-webkit-flex-basis:auto;-ms-flex-preferred-size:auto;flex-basis:auto;-webkit-box-flex:0;-webkit-flex-grow:0;-ms-flex-positive:0;flex-grow:0;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;max-width:none;width:auto;}}.web-blox-css-mui-ubaz4r-Typography-button{display:-webkit-inline-box;display:-webkit-inline-flex;display:-ms-inline-flexbox;display:inline-flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0;border:0;margin:0;border-radius:0;padding:0;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;-webkit-text-decoration:none;text-decoration:none;color:inherit;font-family:'Builder Sans',Helvetica,Arial,san-serif;font-weight:700;font-style:normal;font-size:0.8125rem;line-height:100%;text-transform:uppercase;min-width:64px;padding:4px 5px;border-radius:4px;-webkit-transition:background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;color:#1446FF;}.web-blox-css-mui-ubaz4r-Typography-button::-moz-focus-inner{border-style:none;}.web-blox-css-mui-ubaz4r-Typography-button.Mui-disabled{pointer-events:none;cursor:default;}@media print{.web-blox-css-mui-ubaz4r-Typography-button{-webkit-print-color-adjust:exact;color-adjust:exact;}}.web-blox-css-mui-ubaz4r-Typography-button:hover{-webkit-text-decoration:none;text-decoration:none;background-color:rgba(20, 70, 255, 0.08);}@media (hover: none){.web-blox-css-mui-ubaz4r-Typography-button:hover{background-color:transparent;}}.web-blox-css-mui-ubaz4r-Typography-button.Mui-disabled{color:#A1A2A5;}.web-blox-css-mui-1cn3yto{box-sizing:border-box;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-flex-wrap:wrap;-webkit-flex-wrap:wrap;-ms-flex-wrap:wrap;flex-wrap:wrap;width:100%;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;}.web-blox-css-mui-1iptdx1{margin:0;font:inherit;color:inherit;-webkit-text-decoration:none;text-decoration:none;color:inherit;}.web-blox-css-mui-1iptdx1:hover{-webkit-text-decoration:underline;text-decoration:underline;}.web-blox-css-mui-1wvw7k1{display:-webkit-inline-box;display:-webkit-inline-flex;display:-ms-inline-flexbox;display:inline-flex;-webkit-align-items:center;-webkit-box-align:center;-ms-flex-align:center;align-items:center;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;position:relative;box-sizing:border-box;-webkit-tap-highlight-color:transparent;background-color:transparent;outline:0;border:0;margin:0;border-radius:0;padding:0;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;-webkit-text-decoration:none;text-decoration:none;color:inherit;text-align:center;-webkit-flex:0 0 auto;-ms-flex:0 0 auto;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;overflow:visible;color:#F9F9F9;-webkit-transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;}.web-blox-css-mui-1wvw7k1::-moz-focus-inner{border-style:none;}.web-blox-css-mui-1wvw7k1.Mui-disabled{pointer-events:none;cursor:default;}@media print{.web-blox-css-mui-1wvw7k1{-webkit-print-color-adjust:exact;color-adjust:exact;}}.web-blox-css-mui-1wvw7k1:hover{background-color:r
+task
 
-... [OUTPUT TRUNCATED - 677,273 chars omitted out of 727,198 total] ...
+Allows for functions and threads to be coordinated with the engine's scheduler.
 
-abel.LogoutProgress":"Logout in progress","Label.MenuContent":"Menu content","Label.OpenMenu":"Open menu","Heading.SecondChance":"Learn this rule, go back to playing right away","Description.SecondChance.Second":"You can avoid a suspension this one time because you’ve behaved responsibly in the past.","Heading.SecondChance.Details":"Avoid a suspension this one time?","Heading.RuleImportance":"Why does this matter?","Description.RuleImportance.Swearing":"Roblox is for everyone, including young kids. We use words that are respectful and welcoming for our entire community.","Heading.RuleExplanation.Swearing":"Use kind and respectful words","SubHeading.RuleExplanation.Swearing":"No swearing","Description.RuleExplanation.Swearing":"It’s never OK to use swear words. This includes using misspellings, symbols, or other methods to try to get around detection systems.","Label.RuleExplanation.Acknowledgement":"I understand this rule","Label.PageProgress":"Page progress bar","Description.RuleExplanation.Dating":"When you chat, keep it friendly and not flirty. Romantic behaviors like kissing or dating are not allowed. It’s also important that avatar clothes aren't too revealing.","Heading.RuleExplanation.Dating":"Stay in the friend zone","SubHeading.RuleExplanation.Dating":"No romance or dating","Description.RuleImportance.Dating":"Keeping chats and avatars focused on friendships helps make sure everyone feels comfortable.","Description.RuleImportance.ViolentContentAndGore":"Our community includes young kids and seeing extreme violence can be scary and upsetting for them.","Description.RuleImportance.Spam":"Spamming makes it hard to follow conversations and disrupts the fun.","Description.RuleImportance.DirectingUsersOffPlatform":"Roblox has safety protections to try to keep chats and interactions safe. Links can take you to fake websites that look just like Roblox to steal your account and items. The sites could also have pictures or videos that are inappropriate. If you trade Robux or items outside of Roblox, people can lie and not give you what they promised.","Description.RuleImportance.PII":"If a stranger figures out who you are in real life, they can try to contact you outside of Roblox. This can be dangerous because it’s hard to know online if someone is good or bad. That’s why we also never share passwords. Someone can steal your account and everything you’ve earned.","Description.RuleImportance.BullyingHarassmentDiscrimination":"To keep our community fun for everyone, we don’t use words or actions that make someone feel unsafe or uncomfortable. Roblox is for all races, ethnicities, gender identities, abilities, sexual orientations, and religions.","Description.RuleImportance.SSHAndIllegalRegulatedActivities":"Sharing content about hurting yourself or others isn’t safe. If you're having a tough time, it's important to talk to an adult that you trust. Things like sharing dangerous stunts can inspire others to try them and get seriously hurt. By not sharing this stuff, you're helping to keep yourself and everyone on Roblox safe.","Heading.RuleExplanation.ViolentContentAndGore":"Keep calm and play on","Description.RuleExplanation.ViolentContentAndGore":"It’s against the rules to show realistic violence or anything that makes it look like a person, animal or character is seriously physically or emotionally hurt.","SubHeading.RuleExplanation.ViolentContentAndGore":"No extreme violence","Heading.RuleExplanation.Spam":"Let conversations flow","SubHeading.RuleExplanation.Spam":"Spamming's against the rules","Description.RuleExplanation.Spam":"It’s never okay to keep messaging the same words over and over again.","Heading.RuleExplanation.DirectingUsersOffPlatform":"Keep it on Roblox","SubHeading.RuleExplanation.DirectingUsersOffPlatform":"No sharing links or trading off of Roblox","Description.RuleExplanation.DirectingUsersOffPlatform":"It's against the rules to share links in chat to other websites or tell people how to find your profile on other apps or social media. If someone tells you to go to another website, you shouldn't do it. Keep your conversations and gameplay on Roblox.\nIt's also not okay to buy, sell, or trade Robux or Roblox items outside of Roblox.","Heading.RuleExplanation.PII":"Guard private information","SubHeading.RuleExplanation.PII":"Don't share contact or account info","Description.RuleExplanation.PII":"To keep everyone and their accounts safe, it’s against the rules to ask for or share private information, such as:","Description.RuleExplanation.Bullets.PII":"Names, addresses, phone numbers, emails\nUsernames on other accounts \nPasswords","Heading.RuleExplanation.BullyingHarassmentDiscrimination":"Make everyone feel welcomed","SubHeading.RuleExplanation.BullyingHarassmentDiscrimination":"No bullying or discrimination","Description.RuleExplanation.BullyingHarassmentDiscrimination":"It’s never okay to say mean things to someone or about another person. This includes threatening to harm them, such as by sharing their private information or hurting them in real life. \nIt’s also against the rules to be mean to someone or exclude them because of who they are, what they believe, or where they come from.","Heading.RuleExplanation.SSHAndIllegalRegulatedActivities":"Keep minds and bodies healthy","SubHeading.RuleExplanation.SSHAndIllegalRegulatedActivities":"No dangerous or harmful behaviors","Description.RuleExplanation.SSHAndIllegalRegulatedActivities":"It’s never acceptable to create content, chat or joke about dangerous or harmful things, such as:","Description.RuleExplanation.Bullets.SSHAndIllegalRegAct":"Ways to hurt yourself or others\nDangerous physical challenges including online trends in the real world\nThings that are illegal or dangerous such as alcohol and drugs\nGambling, betting or games of chance for prizes\nInstructions for making weapons in the real world","Description.RuleExplanation.Bullets.MisusingRobloxSystems":"Pretending to be someone you’re not\nReporting users for things that didn’t happen\nLying to trick people into doing something\nTrying to get into other people’s accounts\nCreating a new Roblox account to get around rules that keep Roblox safe","Description.RuleExplanation.MisusingRobloxSystems":"It’s against the rules to cheat or lie or share ways to do that on Roblox. For example:","Description.RuleImportance.MisusingRobloxSystems":"Roblox stays fun for everyone when we all follow rules and play honestly, so that no one has an unfair advantage.","Heading.RuleExplanation.MisusingRobloxSystems":"Play fairly and honestly","SubHeading.RuleExplanation.MisusingRobloxSystems":"No cheating, lying or tricking","Description.Mistake.V3":"If you think that we’ve made a mistake, you can appeal this decision.","Label.RuleAcknowledgment":"Check to confirm you understand.","Description.SecondChance.Details":"You can go back to playing now. You won’t be able to appeal this decision later.","Label.MessageToUser.AltConsequence.V2":"This account is linked to an account banned for a severe violation of our Community Standards. The violation can be appealed using the banned account.","Label.AbuseType.ChildEndangerment.V3":"Harmful Content/Behavior","Label.DecisionMethod.V2":"How we reviewed this","Label.AbuseType.DirectingUsersOffPlatform.V2":"Directing Users Off-Platform","Label.Sublabel.UGCDuplicate":"Duplicate Content","Label.Sublabel.UGCMiscategorization":"Miscategorization","Label.Sublabel.UGCSpam":"Spam","Label.MessageToUser.AltConsequence.V3":"This account is linked to an account (@{account}) banned for a severe violation of our Community Standards. Only the banned account can appeal that violation. \n\nIf the two accounts shouldn't be linked to each other, send an appeal using this account from Violations \u0026 Appeals.","Heading.ReactivationNotice":"Get back to playing","Description.ReactivationNotice":"Select ‘Continue’ to review our rules and you can play right after that.","Label.Sublabel.ExperienceSpam":"Publishing Spam","Label.RuleBreakingAddsUp":"Rule-breaking adds up","Heading.RuleExplanation.RealLifeEvents":"Be considerate of real-life events","SubHeading.RuleExplanation.RealLifeEvents":"No recreating or making fun of upsetting moments","Description.RuleExplanation.RealLifeEvents":"It’s against the rules to be disrespectful about specific moments that happened in the real world. This includes recreating or making fun of events or the people in them, especially when they’re sad or scary for a lot of people.\nThis includes:","Description.RuleExplanation.Bullets.RealLifeEvents":"Violence that hurt many people or caused a lot of damage\nTerrible accidents or natural disasters such as earthquakes, hurricanes, and tornadoes\nShocking crimes in the news\nReal-life events where groups of people are treated cruelly or unfairly","Description.RuleImportance.RealLifeEvents":"For someone who went through these things, seeing them recreated or joked about can be very upsetting.","Label.LoadingImage":"Loading image","Label.Sublabel.EconomicOpportunity":"Economic Opportunity","Label.Sublabel.AdvertisingIllegalKitchenKnives":"Regulated Goods - Kitchen Knives","Label.Sublabel.AdvertisingIllegalCosmetics":"Regulated Goods - Cosmetics","Label.Sublabel.AdvertisingIllegalOtcPharmaceuticals":"Regulated Goods - OTC Pharmaceuticals","Label.Sublabel.AdvertisingIllegalMedicalDevices":"Regulated Goods - Medical Devices","Label.Sublabel.AdvertisingIllegalOther":"Regulated Goods - Other","Label.Sublabel.AdvertisingEconomicOpportunityNetworking":"Economic Opportunity - Networking and Job Search","Label.Sublabel.AdvertisingFinancialServicesTeens":"Financial Services - Teens","Label.Sublabel.AdvertisingFinancialServicesAdults":"Financial Services - Adults","Label.Sublabel.AdvertisingFinancialServicesOther":"Financial Services - Other","Label.Sublabel.AdvertisingEntertainmentFilmTvYoungTeens":"Entertainment Film/TV - Young Teens","Label.Sublabel.AdvertisingEntertainmentFilmTvTeens":"Entertainment Film/TV - Teens","Label.Sublabel.AdvertisingEntertainmentFilmTvAdult":"Entertainment Film/TV - Adult","Label.Sublabel.AdvertisingEntertainmentGamingYoungTeens":"Entertainment Gaming - Young Teens","Label.Sublabel.AdvertisingEntertainmentGamingTeens":"Entertainment Gaming - Teens","Label.Sublabel.AdvertisingEntertainmentGamingAdult":"Entertainment Gaming - Adult","Label.Sublabel.AdvertisingToysHobbyAndLearningTeens":"Toys, Hobby, Learning - Teens","Label.Sublabel.AdvertisingToysHobbyAndLearningAdults":"Toys, Hobby, Learning - Adults","Label.Sublabel.AdvertisingToysHobbyAndLearningOther":"Toys, Hobby, Learning - Other","Label.Sublabel.AdvertisingFoodAndBeverageFoodAndBeverages":"Food and Beverage - Other","Label.Sublabel.AdvertisingFoodAndBeverageHfssFoods":"Food and Beverage - HFSS","Label.Sublabel.AdvertisingClothingUndergarmentsRestricted":"Clothing Undergarments/Swimwear - Restricted","Label.Sublabel.AdvertisingClothingUndergarmentsSports":"Undergarments/Swimwear - Sports","Label.Sublabel.AdvertisingTravelAndEvents":"Travel and Events","Label.Sublabel.AdvertisingOnlineServicesSocialCommerce":"Online Services - Social Commerce","Label.Sublabel.AdvertisingOnlineServicesLiveAi":"Online Services - Live AI","Label.Sublabel.AdvertisingDirectingOffPlatformPermittedUrls":"Directing Users Off Platform - Permitted","Label.Sublabel.AdvertisingDirectingOffPlatformGeneral":"Directing Users Off Platform","Description.LinkedAccounts":"Consequences are based on your behavior across all linked accounts.","Label.Sublabel.TextScrubbed":"inappropriate experience name or description","Label.Sublabel.TextScrubbed.Note":"Your experience name or experience description was found to be inappropriate. Both have been changed to a placeholder. You can create a new name and description in Creator Hub or Studio.","Action.LogOut":"Log out","Description.AppealViaSupport":"To appeal this decision, {link}contact support.{linkEnd}","Label.Sublabel.Emissive":"Emissive","Heading.SuspendedThirtyDays":"Suspended for 30 days","Label.Sublabel.ContentMaturityOffByOneBucket":"Inaccurate Maturity \u0026 Compliance Questionnaire submission","Label.Sublabel.ContentMaturityOffByMoreThanOneBucket":"Inaccurate Maturity \u0026 Compliance Questionnaire submission","Label.Sublabel.ContentMaturityMissingDescriptor":"Inaccurate Maturity \u0026 Compliance Questionnaire submission","Label.Sublabel.ContentMaturityMissingModeratePlusDescriptor":"Inaccurate Maturity \u0026 Compliance Questionnaire submission","Label.Sublabel.ContentMaturityMissingSensitiveDescriptor":"Inaccurate Maturity \u0026 Compliance Questionnaire submission","Label.Sublabel.ContentMaturityMissingUnplayableDescriptor":"Inaccurate Maturity \u0026 Compliance Questionnaire submission","Description.SuspendedUntil":"You're suspended until {date} at {time}.","Heading.Why":"Why?","Heading.RecentlyChecked":"What we checked recently","Label.AbuseType.SexualContent.Kids":"Adult content","Label.AbuseType.SexualContent.Note.Kids":"We found words or pictures that are not okay for kids. Things like naked photos or romance.","Label.AbuseType.SharingPII.Kids":"Sharing private information","Label.AbuseType.SharingPII.Note.Kids":"We found things like a real name, phone number, or photos of real people.","Label.AbuseType.Bullying.Kids":"Bullying","Label.AbuseType.Bullying.Note.Kids":"We found hurtful words in your activity.","Heading.RuleExplanation.Bullying.Kids":"Treat people with respect","Description.RuleExplanation.Bullets.Bullying.Kids":"Be kind — no picking on people. \nNo threats to hurt anyone. \nProtect people's private information.","Heading.RuleImportance.Kids":"Why this matters","Description.RuleImportance.Bullying.Kids":"Being mean hurts other players. Kindness keeps Roblox fun for everyone.","Heading.WhatNext":"What happens next","Description.Foreshadow.Kids":"If you break more rules, you may be suspended for longer. Or banned.","Heading.RuleExplanation.SharingPII.Kids":"Keep your info private","Description.RuleExplanation.SharingPII.Kids":"Don't share:","Description.RuleExplanation.Bullets.SharingPII.Kids":"Passwords\nReal names, addresses, phone numbers, or emails\nUsernames for other accounts\nPhotos of people","Description.RuleImportance.Bullets.SharingPII.Kids":"It can be hard to know who to trust online.\nStrangers can use your info to find you.\nSharing passwords lets people steal your account or your Robux.","Heading.RuleExplanation.SexualContent.Kids":"Keep it friendly","Description.RuleExplanation.Bullets.SexualContent.Kids":"We stay friends on Roblox.\nWe don't flirt, kiss, or date.\nOur avatars wear clothes that don’t show too much.","Description.RuleImportance.SexualContent.Kids":"Friendly chats and avatars make Roblox fun for everyone.","Description.Mistake.Kids":"Did we make a mistake? You can appeal.","Description.WarningDescription.Kids":"You broke a rule. You may get suspended if this goes on.","Description.BannedDescription.Kids":"You can’t use this account any more.","Action.Pending":"Pending","Action.ViewAppealGuidelines":"View appeal guidelines and disclosures","Description.RuleExpl.Asset.ViolentContent":"We don't allow assets that show extreme or realistic violence, including:","Description.RuleExpl.Blt.Asset.ViolentContent":"Real-world depictions of injuries, blood, or gore\nGraphic violence, gore, or death\nAbuse or torture of people, animals, or fantasy creatures","Description.RuleExpl.Asset.OffPlatform":"We don't allow content that sends people away from Roblox, like:","Description.RuleExpl.Blt.Asset.OffPlatform":"Links to other websites\nQR codes or barcodes\nThings that look like a barcode, like TV static patterns","Description.RuleExpl.Asset.PII":"We don't allow content that shares or asks for personal details, like:","Description.RuleExpl.Blt.Asset.PII":"Real names, addresses, phone numbers, or emails\nUsernames on other apps or platforms\nPasswords\nPhotos of people","Description.RuleExpl.Asset.Dating":"We don't allow assets that are romantic or sexual, including:","Description.RuleExpl.Blt.Asset.Dating":"Nudity or partial nudity\nClothes or accessories that are too revealing\nAvatar bodies that are sexually suggestive","Description.RuleExpl.Asset.SSHAndIllegalRegAct":"We don't allow assets that show or promote harmful or illegal things, like:","Description.RuleExpl.Blt.Asset.SSHAndIllegalRegAct":"Drugs, alcohol, tobacco, or vaping\nDiet pills or steroids\nInstructions for making weapons or explosives\nRealistic modern firearms (other than in-game items)\nUnplayable gambling imagery when prohibited locally","ViewStandard.RuleExpl.Asset":"View our Community Standards","Label.AbuseType.AgeInappropriateMetadata":"Age Inappropriate Metadata","Label.MessageToUser.AltConsequence.Reset":"This account is linked to an account (reset to @{account}) banned for a severe violation of our Community Standards. Only the banned account can appeal that violation. \n\nIf the two accounts shouldn't be linked to each other, send an appeal using this account from Violations \u0026 Appeals.","Description.WalletInformation":"You can access your Wallet from the top-right menu.","Label.MyWallet":"My Wallet","Label.AbuseType.CheatAndExploits.V2":"Cheating"},{"Title.Ban1Day":"Banned for 1 Day","Title.Ban3Day":"Banned for 3 Days","Title.Ban7Day":"Banned for 7 Days","Title.Ban14Day":"Banned for 14 Days","Title.Delete":"Account Deleted","Messages.ReviewedTitle":"Reviewed","Title.Warn":"Warning","Title.Ban6Months":"Banned for 6 Months","Title.Ban1Year":"Banned for 1 Year","Foreshadow.General":"If you violate the Community Standards again, your account may be suspended in the future. ","Foreshadow.1Day":"If you violate the Community Standards again, your account may be suspended for at least 1 day.","Foreshadow.3Day":"If you violate the Community Standards again, your account may be suspended for at least 3 days.","Foreshadow.7Day":"If you violate the Community Standards again, your account may be suspended for at least 7 days.","Foreshadow.Ban":"If you violate the Community Standards again, your account may be permanently banned from Roblox.","Foreshadow.Title":"CAUTION","Title.Ban2Day":"Banned for 2 Days","Title.Ban3Hour":"Banned for 3 Hours","Title.Ban6Hour":"Banned for 6 Hours","Title.Ban12Hour":"Banned for 12 Hours","Title.Ban1Hour":"Banned for 1 Hour","Label.Violation":"Violation","Title.Terminate":"Account Terminated","Title.Ban60Day":"Banned for 60 Days"},{"Description.SupportOther":"Appeal something not shown","Label.ReportAndAppeals":"Violations \u0026 Appeals","Label.TypeRemoved":"{type} removed","Label.TypeRestored":"{type} restored","Label.ItemStatus.SeeDetails":"See details","Label.ItemStatus.InReview":"Review in progress","Label.ItemStatus.ReviewComplete":"Review Complete","Label.ItemStatus.WindowClosed":"Appeal window closed","Label.Details":"Details","Label.AssetName":"Asset Name","Label.UploadTime":"Upload Time","Label.Violation":"Violation","Action.RequestAppeal":"Request Appeal","Label.RequestAppealPlaceholder":"Additional info (optional)","Label.RoboloxCommunityStandards":"Roblox Community Standards","Label.AppealRequested":"Appeal received","Description.AppealRequested":"We have received your appeal request. Thanks for bringing this to our attention. We'll follow up with an update soon.","Label.AppealDenied":"Appeal denied","Description.AppealDenied":"We have reviewed your appeal. This activity is still in violation of Roblox Community Standards.","Label.AppealAccepted":"Appeal accepted","Description.AppealAccepted":"We have reviewed your appeal. This activity is not in violation of Roblox Community Standards. Any consequence related to this activity is reversed.","Label.TimeAgo":"{time} ago","Label.Time.Short.min":"m","Label.Time.Short.hour":"h","Label.Time.Short.day":"d","Label.Type.Image":"Image","Label.Type.Audio":"Audio","Label.TypeLower.Audio":"audio","Label.TypeLower.Image":"image","Label.IDArg":"ID: {id}","Label.AssetId":"Asset ID","Label.AppealByDate":"You can appeal by {date}","Description.AppealsNotFound":"Appeals information not found","Description.ContentRemovalDescription2":"View past violations and manage your appeals. All content and behavior must adhere to the {link}Roblox Community Standards{linkEnd}.","Description.RequestAppealReview2":"Reviews are based on {link}Roblox Community Standards{linkEnd}","Description.SupportLinkFallback2":"If you would like to appeal something not shown here please visit {link}Support{linkEnd}","Description.ItemRemovalDescription3":"This {type} was removed because it goes against {link}Roblox Community Standards{linkEnd}.","Description.AppealDeniedWithAdjustment":"We have reviewed your appeal. This activity is still in violation of Roblox Community Standards. However, we’ve updated the violation category.","Label.Type.Mesh":"Mesh","Label.TypeLower.Mesh":"mesh","Label.Type.Model":"Model","Label.TypeLower.Model":"model","Label.Type.AvatarAccessory":"Avatar Accessory","Label.TypeLower.AvatarAccessory":"avatar accessory","Label.TypeLower.Experience":"experience","Label.Type.Experience":"Experience","Description.LearnMore":"Learn more about appeals {link}here{linkEnd}.","Label.AdditionalInfoSubmitted":"Additional info submitted","Description.MaxAppealsHit":"You've reached the maximum number of appeals. You may no longer appeal this {assetType}.","Label.AppealSubmitted":"Appeal submitted","Label.AdditionalInfoSubmitted2":"Your appeal comment: {style}\"{userMsg}\"{styleEnd}.","Label.Type.Plugin":"Plugin","Label.TypeLower.Plugin":"plugin","Label.Type.Bundle":"Bundle","Label.TypeLower.Bundle":"bundle","Label.BundleId":"Bundle ID","Label.BundleName":"Bundle Name","Label.LookId":"Shared Avatar ID","Label.LookName":"Shared Avatar Name","Label.Type.Look":"Shared Avatar","Label.TypeLower.Look":"shared avatar","Label.Type.Voice":"Voice Chat","Label.TypeLower.Voice":"voice chat","Label.AudioStartTime":"Audio start time","Label.AccessoryName":"Accessory Name","Label.AccessoryId":"Accessory ID","Label.PlaceId":"Place ID","Label.Reason":"Reason","Label.TypePlural.Asset":"assets","Label.TypePlural.Audio":"audios","Label.TypePlural.Avatar":"avatars","Label.TypePlural.AvatarAccessory":"avatar accessories","Label.TypePlural.Bundle":"bundles","Label.TypePlural.Chat":"text chats","Label.TypePlural.CommerceProduct":"commerce products","Label.TypePlural.Experience":"experiences","Label.TypePlural.Image":"images","Label.TypePlural.Look":"shared avatars","Label.TypePlural.Mesh":"meshes","Label.TypePlural.Model":"models","Label.TypePlural.Plugin":"plugins","Label.TypePlural.Voice":"voice chats","Description.LearnMore.V2":"Learn more and review disclosures about your appeal {link}here{linkEnd}.","Label.Type.Video":"Video","Label.TypeLower.Video":"video","Label.TypePlural.Video":"videos","Action.OK":"OK","Label.Type.Screenshot":"Screenshot","Label.TypeLower.Screenshot":"screenshot","Label.TypePlural.Screenshot":"screenshots","Label.TypeLower.Behavior":"behavior","Label.ViolativeUsername":"Violative Username","Label.ViolativeDisplayName":"Violative Display Name","Label.Type.AttributeUsernameAndDisplayNameLower":"username and display name","Label.Type.AttributeUsernameAndDisplayName":"Username and Display Name","Label.ContentMaturity":"Content Maturity Questionnaire Submission","Label.Type.ContentMaturity":"Experience","Label.TypeLower.ContentMaturity":"experience","Label.TypeLower.AltAccount":"alt account","Action.SendAppeal":"Send appeal","Label.TypeLower.UserProfile":"user profile","Label.Type.UserProfile":"User profile","Heading.AppealUnavailable":"Appeal unavailable","Description.IssueClosed":"We closed this issue because you decided to learn one of our rules to avoid a suspension.","Label.ImmersiveBrandedAdPlacementId":"Integrated Ad Placement ID","Label.ImmersiveBrandedAd":"Integrated Ad","Label.TypeLower.ImmersiveBrandedAd":"integrated ad","Label.PlaceName":"Place Name","Label.ViolativeExperienceName":"Violative Experience Name","Label.ViolativeExperienceDescription":"Violative Experience Description","Label.AccessoryDescription":"Accessory Description","Label.Type.AvatarAccessoryText":"Avatar Accessory Name and Description","Label.TypeLower.AvatarAccessoryText":"avatar accessory name and description","Label.TypePlural.AvatarAccessoryText":"avatar accessory names and descriptions","Label.BundleDescription":"Bundle Description","Label.Type.BundleText":"Bundle Name and Description","Label.TypeLower.BundleText":"bundle name and description","Label.TypePlural.BundleText":"bundle names and descriptions","Label.LookDescription":"Shared Avatar Description","Label.Type.LookText":"Shared Avatar Name and Description","Label.TypeLower.LookText":"shared avatar name and description","Label.TypePlural.LookText":"shared avatar names and descriptions","Label.Type.Game":"Game","Label.TypeLower.Game":"game","Label.TypePlural.Game":"Games","Label.ViolationInactive":"Violation resolved","Header.ViolationInactive":"Violation resolved","Description.ViolationInactive":"We closed this issue because no further action is needed.","Description":"More details about this violation aren’t available.","Description.DetailsUnavailable":"More details about this violation aren’t available.","Label.TypeBrokeRules.Generic":"Your behavior broke the rules","Label.Beta":"Beta","Label.AppealMessageCharacterCount":"{current}/{max} characters","Description.AppealRequiresIdv":"You need to verify your identity to appeal this decision. If you've verified your ID already, we may use that.","Description.AppealIneligible":"You're no longer eligible to appeal this decision. Please verify your identity and try again.","Heading.VerifyIdentityToAppeal":"Let's verify your identity so you can send an appeal","Description.VerifyIdentityToAppeal":"This helps us determine whether this account should be linked to the banned account.","Action.AskForReview":"Ask for review","Description.AskForReview":"You're confirming that you've fixed this issue. We'll review this {contentType} again.","Description.FixByDate":"Fix the issue in Studio by {date}, then come back and ask for review.","Label.MomentDescription":"Moment Description","Description.AskForReviewFallback":"You're confirming that you've fixed this issue. We'll review this again."},{"Action.Accept":"Accept","Action.Cancel":"Cancel","Action.OK":"OK","Action.Submit":"Submit","Birthdaypicker.Label.Date":"Date","Label.April":"April","Label.August":"August","Label.December":"December","Label.February":"February","Label.January":"January","Label.July":"July","Label.June":"June","Label.March":"March","Label.May":"May","Label.November":"November","Label.October":"October","Label.September":"September","Label.Previous":"Previous","Label.Next":"Next","Action.Continue":"Continue","Label.Month":"Month","Label.Day":"Day","Label.Year":"Year","Action.Back":"Back","Action.No":"No","Action.Confirm":"Confirm","Action.Agree":"Agree","Action.Yes":"Yes","Label.CurrentPage":"Page {currentPage}","Action.Allow":"Allow","Action.Save":"Save","Action.Select":"Select","Action.Delete":"Delete","Action.Apply":"Apply","Action.Close":"Close","Action.Next":"Next","Action.Open":"Open","Action.Remove":"Remove","Action.Stop":"Stop","Action.Discard":"Discard","Label.UnsavedChanges":"Unsaved Changes","Description.UnsavedChange":"You have unsaved changes. Do you want to proceed?","Action.Disable":"Disable","Action.Enable":"Enable","Action.AcceptAll":"Accept All","Action.IgnoreAll":"Ignore All","Label.Week":"Week","Label.Summary":"Summary","Label.Name":"Name","Action.Collapse":"Collapse","Action.Show":"Show","Action.Decline":"Decline","Action.DeclineAll":"Decline All","Action.Distribute":"Distribute","Label.JanuaryAbbreviated":"Jan","Label.FebruaryAbbreviated":"Feb","Label.MarchAbbreviated":"Mar","Label.AprilAbbreviated":"Apr","Label.AugustAbbreviated":"Aug","Label.SeptemberAbbreviated":"Sept","Label.OctoberAbbreviated":"Oct","Label.NovemberAbbreviated":"Nov","Label.DecemberAbbreviated":"Dec","Action.SeeAll":"See All","Action.SeeMore":"See More","Action.SeeLess":"See Less","Action.Search":"Search","Action.BuyRobux":"Buy Robux","Action.Done":"Done","Action.Refresh":"Refresh","Action.SwitchAccount":"Switch Account","Action.GotIt":"Got It","Action.Approve":"Approve","Action.Deny":"Deny","Label.SelectTheTime":"Select the time"},{"Label.AssetId":"Asset ID","Label.AssetName":"Asset name","Label.ReviewDate":"Review date","Label.Details":"Details","Action.UserAgree":"I agree to {startLink}Terms of Use{endLink}","Label.ReactivationDate":"Reactivation date","Description.Reactivate":"You will be eligible to reactivate your account on {dateStart}date{dateEnd}.","Action.RequestAppeal":"Request appeal","Heading.AccountIssue":"There was an issue with your account","Description.ResolveIssue":"To resolve issues with your account, please visit {startLink}Roblox.com{endLink} and follow the support instructions.","Action.GoToRoblox":"Go to Roblox.com","Title.Delete":"Account terminated","Action.Logout":"Logout","Action.ReactivateAccount":"Reactivate my account","Description.SelectFixNeeded":"{boldStart}Fix needed.{boldEnd} This game has an issue and will be removed from Select on {date}.","Heading.GameHasIssue":"This game has an issue","Description.AvoidSelectRemoval":"{boldStart}Avoid removal from Select.{boldEnd} Fix by {date}.","Label.ContentReviewed":"Content we reviewed"}],"breadcrumbs":[{"label":"Learn","path":"/"},{"label":"Engine API","path":"/en-us/reference/engine"}],"urlBasePath":"/","pageMaxWidth":1280,"localeInfo":{"locale":"en-US","nativeName":"English"}},"__N_SSG":true},"page":"/[[...slugs]]","query":{"slugs":["en-us","reference","engine","libraries","task"]},"buildId":"PIhSyJfI-HYKdn9Q3ZN3X","assetPrefix":"https://assets.create.roblox.com/docs/774be26093884901a2cbd6a558c0f2ad63af0d9e","isFallback":false,"isExperimentalCompile":false,"dynamicIds":[53050],"gsp":true,"scriptLoader":[]}
+The task library allows for functions and threads to be scheduled with the engine's scheduler.
 
+The functions available in this library generally support functions and threads. In most cases using
+  a function is sufficient, but for more advanced cases it's recommended you familiarize yourself
+  with the [coroutine](https://create.roblox.com/docs/reference/engine/libraries/coroutine) library.
 
+API Reference
+
+Functions
+
+spawn
+
+Calls/resumes a function/coroutine immediately through the engine's scheduler.
+
+Accepts a function or a thread (as returned by
+  [coroutine.create()](https://create.roblox.com/docs/reference/engine/libraries/coroutine#create))
+  and calls/resumes it immediately through the engine's scheduler. Arguments after the first are
+  sent to the function/thread.
+
+If the calling script is currently running in a serial execution phase, then the spawned function or
+  thread is resumed in the current serial execution phase. If the calling script is currently
+  running in a parallel execution phase, then the spawned function or thread is resumed in the
+  current parallel execution phase. For more information, see [Parallel
+  Luau](https://create.roblox.com/docs/scripting/multithreading).
+
+Code Samples
+
+Task Spawn
+
+Demonstrates the task.spawn function, which runs a function or thread immediately.
+
+```luau
+local function greet(name, punctuation)
+	print("Hello, " .. name .. punctuation)
+end
+
+print("before") --> before
+task.spawn(greet, "Roblox", "!") --> Hello, Roblox!
+print("after") --> after
+
+-- A suspended coroutine can be resumed with arguments too.
+local worker = coroutine.create(function(label)
+	print("worker started with", label)
+end)
+task.spawn(worker, "job 1") --> worker started with job 1
+print(coroutine.status(worker)) --> dead
+```
+
+defer
+
+Calls/resumes a function/coroutine at the end of the current resumption cycle.
+
+Parameters
+
+| functionOrThread:[function](https://create.roblox.com/docs/luau/functions) \| [coroutine](https://create.roblox.com/docs/reference/engine/libraries/coroutine) A function or a thread returned by coroutine.create. |
+|---|
+| ...:Variant Arguments to send to the function or thread. |
+
+Accepts a function or a thread (as returned by
+  [coroutine.create()](https://create.roblox.com/docs/reference/engine/libraries/coroutine#create))
+  and defers it until the end of the current resume point within the current frame.
+
+This function should be used when a similar behavior to
+  [task.spawn()](https://create.roblox.com/docs/reference/engine/libraries/task#spawn) is desirable,
+  but the thread does not need to run immediately.
+
+If the calling script is currently running in a serial execution phase, then the deferred function
+  or thread is resumed in a serial execution phase. If the calling script is currently running in a
+  parallel execution phase, then the deferred function or thread is resumed in a parallel execution
+  phase. For more information, see [Parallel
+  Luau](https://create.roblox.com/docs/scripting/multithreading).
+
+Code Samples
+
+Task Defer
+
+Demonstrates the task.defer function, which runs a function at the end of the current resumption
+  cycle.
+
+```luau
+print("one") --> one
+
+task.defer(function(message)
+	print(message) --> deferred
+end, "deferred")
+
+task.spawn(function()
+	print("two") --> two
+end)
+
+print("three") --> three
+-- The deferred function runs after the current code has finished, so it prints last.
+```
+
+delay
+
+Schedules a function/coroutine to be called/resumed on the next Heartbeat after the given duration
+  (in seconds) has passed, without throttling.
+
+Parameters
+
+| duration:[number](https://create.roblox.com/docs/luau/numbers) The minimum number of seconds that must pass before the function/thread is called/resumed. |
+|---|
+| functionOrThread:[function](https://create.roblox.com/docs/luau/functions) \| [coroutine](https://create.roblox.com/docs/reference/engine/libraries/coroutine) A function or a thread returned by [coroutine.create()](https://create.roblox.com/docs/reference/engine/libraries/coroutine#create) to be called/resumed after the duration elapses. |
+| ...:Variant Arguments to be passed to the function/thread when it is due to be called/resumed. |
+
+Accepts a function or a thread (as returned by
+  [coroutine.create()](https://create.roblox.com/docs/reference/engine/libraries/coroutine#create))
+  and schedules it to be called/resumed on the next
+  [Heartbeat](https://create.roblox.com/docs/reference/engine/classes/RunService#Heartbeat) after
+  the given amount of time in seconds has elapsed. Arguments after the second are sent to the
+  function/thread.
+
+This function differs from the deprecated global delay() function in that no throttling occurs: on
+  the very same
+  [Heartbeat](https://create.roblox.com/docs/reference/engine/classes/RunService#Heartbeat) step in
+  which enough time has passed, the function is guaranteed to be called/resumed. Providing a
+  duration of zero (0) will guarantee that the function is called on the very next
+  [Heartbeat](https://create.roblox.com/docs/reference/engine/classes/RunService#Heartbeat).
+
+You can calculate the actual time passed by calling
+  [os.clock()](https://create.roblox.com/docs/reference/engine/libraries/os#clock) upon scheduling
+  and in the scheduled function.
+
+If the calling script is currently running in a serial execution phase, then the delayed function or
+  thread is resumed in a serial execution phase. If the calling script is currently running in a
+  parallel execution phase, then the delayed function or thread is resumed in a parallel execution
+  phase. For more information, see [Parallel
+  Luau](https://create.roblox.com/docs/scripting/multithreading).
+
+Code Samples
+
+Task Delay
+
+Demonstrates the task.delay function, which runs a function after a duration has passed.
+
+```luau
+local scheduledAt = os.clock()
+
+task.delay(1, function(message)
+	local elapsed = os.clock() - scheduledAt
+	print(message, elapsed >= 1) --> Delayed hello	true
+end, "Delayed hello")
+
+print("scheduled") --> scheduled
+
+-- The returned thread can be cancelled before it runs.
+local cancelled = task.delay(2, function()
+	print("never printed")
+end)
+task.cancel(cancelled)
+```
+
+desynchronize
+
+Causes the following code to be run in parallel.
+
+task.desynchronize():()
+
+Returns
+()
+
+This function does not return a value. It yields the thread if currently in a serial phase, or
+  returns immediately if already in parallel.
+
+If the calling script is currently running in a serial execution phase, desynchronize() suspends the
+  script and the script will be resumed in the next parallel execution phase. If the calling script
+  is currently running in a parallel execution phase, desynchronize() returns immediately and has no
+  effect.
+
+Only scripts which are descendants of an
+  [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor) may call this method. If a
+  script outside of an [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor) calls
+  this method, an error will be raised.
+  [ModuleScripts](https://create.roblox.com/docs/reference/engine/classes/ModuleScript) may also
+  call desynchronize() as long as the instantiation of the module calling it was required by a
+  script that is a descendant of an
+  [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor).
+
+For more information, see [Parallel Luau](https://create.roblox.com/docs/scripting/multithreading).
+
+Code Samples
+
+Task Desynchronize
+
+Demonstrates the task.desynchronize function, which moves the running thread to a parallel phase.
+
+```luau
+-- Inside a Script that is a descendant of an Actor, desynchronize() resumes the
+-- thread in the next parallel phase, where heavy work can run alongside other Actors.
+-- Outside of an Actor it raises an error, which pcall lets us observe.
+local ok = pcall(task.desynchronize)
+print(ok) --> false (when this script is not a descendant of an Actor)
+```
+
+synchronize
+
+Causes the following code to be run in serial.
+
+task.synchronize():()
+
+Returns
+()
+
+This function does not return a value. It yields the thread if currently in a parallel phase, or
+  returns immediately if already in serial.
+
+If the calling script is currently running in a parallel execution phase, synchronize() suspends the
+  script and the script will be resumed in the next serial execution phase. If the calling script is
+  currently running in a serial execution phase, synchronize() returns immediately and has no
+  effect.
+
+Only scripts which are descendants of an
+  [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor) may call this method. If a
+  script outside of an [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor) calls
+  this method, an error will be raised.
+  [ModuleScripts](https://create.roblox.com/docs/reference/engine/classes/ModuleScript) may also
+  call synchronize() as long as the instantiation of the module calling it was required by a script
+  that is a descendant of an [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor).
+
+For more information, see [Parallel Luau](https://create.roblox.com/docs/scripting/multithreading).
+
+Code Samples
+
+Task Synchronize
+
+Demonstrates the task.synchronize function, which moves the running thread back to a serial phase.
+
+```luau
+-- Inside a Script that is a descendant of an Actor, synchronize() resumes the
+-- thread in the next serial phase, where it is safe to modify the data model.
+-- Outside of an Actor it raises an error, which pcall lets us observe.
+local ok = pcall(task.synchronize)
+print(ok) --> false (when this script is not a descendant of an Actor)
+```
+
+wait
+
+Yields the current thread without throttling.
+
+Parameters
+
+| duration:[number](https://create.roblox.com/docs/luau/numbers) Default Value: 0 The amount of time in seconds that should elapse before the current thread is resumed. |
+|---|
+
+Returns
+
+The actual elapsed time (in seconds) from when
+  [task.wait()](https://create.roblox.com/docs/reference/engine/libraries/task#wait) was called to
+  when the thread was resumed.
+
+Yields the current thread until the given duration (in seconds) has elapsed, then resumes the thread
+  on the next
+  [Heartbeat](https://create.roblox.com/docs/reference/engine/classes/RunService#Heartbeat) step.
+  The actual amount of time elapsed is returned.
+
+If no duration is given, it will default to zero (0). This means the thread resumes on the very next
+  step, which is equivalent in behavior to Class.RunService.Heartbeat:Wait()
+
+Unlike the deprecated global wait(), this function does not throttle and guarantees the resumption
+  of the thread on the first Heartbeat that occurs when it is due. This function also only returns
+  the elapsed time and nothing else.
+
+If the calling script is currently running in a serial execution phase, then the script is resumed
+  in a serial execution phase. If the calling script is currently running in a parallel execution
+  phase, then the script is resumed in a parallel execution phase. For more information, see
+  [Parallel Luau](https://create.roblox.com/docs/scripting/multithreading).
+
+Code Samples
+
+Task Wait
+
+Demonstrates the task.wait function, which yields the current thread for a duration.
+
+```luau
+local elapsed = task.wait(1)
+print(elapsed >= 1) --> true
+
+-- With no argument the thread resumes on the next Heartbeat.
+local frameTime = task.wait()
+print(frameTime < 1) --> true
+```
+
+cancel
+
+Cancels a thread, preventing it from being resumed.
+
+Parameters
+
+| thread:[coroutine](https://create.roblox.com/docs/reference/engine/libraries/coroutine) The thread that will be cancelled. |
+|---|
+
+Returns
+()
+
+This function does not return a value.
+
+Cancels a thread and closes it, preventing it from being resumed manually or by the engine's
+  scheduler.
+
+This function can be used with other members of the task library that return a thread to cancel them
+  before they are resumed, such as the thread returned by
+  [task.delay()](https://create.roblox.com/docs/reference/engine/libraries/task#delay).
+
+Note that threads may be in a state where it is impossible to cancel them. For example, the
+  currently executing thread and threads that have resumed another coroutine may not be cancelled.
+  If this is the case, an error will be generated. However, code should not rely on specific thread
+  states or conditions causing
+  [task.cancel()](https://create.roblox.com/docs/reference/engine/libraries/task#cancel) to fail. It
+  is possible that future updates will eliminate these constraints and allow threads in these states
+  to be successfully cancelled.
+
+Code Samples
+
+Task Cancel
+
+Demonstrates the task.cancel function, which stops a scheduled thread before it resumes.
+
+```luau
+local thread = task.delay(5, function()
+	print("Hello world!") -- never printed
+end)
+
+task.cancel(thread)
+print(coroutine.status(thread)) --> dead
+
+-- Cancelling the currently running thread is not allowed and raises an error.
+local ok = pcall(task.cancel, coroutine.running())
+print(ok) --> false
+```
 ---
 # SOURCE: https://create.roblox.com/docs/reference/engine/globals/LuaGlobals
 ---
@@ -11071,15 +11390,20 @@ Engine API
 
 
 ---
-# SOURCE: https://create.roblox.com/docs/reference/engine/classes/Instance
+# SOURCE: https://create.roblox.com/docs/reference/engine/classes/Instance [web_extract full]
 ---
 Instance
 
-Instance is the base class for all classes in the Roblox class hierarchy which can be part of the [DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel) tree.
+Instance is the base class for all classes in the Roblox class hierarchy which can be part of the
+  [DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel) tree.
 
-Instance is the base class for all classes in the Roblox class hierarchy which can be part of the [DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel) tree.
+Instance is the base class for all classes in the Roblox class hierarchy which can be part of the
+  [DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel) tree.
 
-It is not possible to directly create root Instance objects, but the special [Instance.new()](https://create.roblox.com/docs/reference/engine/datatypes/Instance#new) constructor creates objects via code, taking the name of the class as a parameter and returning the created object.
+It is not possible to directly create root Instance objects, but the special
+  [Instance.new()](https://create.roblox.com/docs/reference/engine/datatypes/Instance#new)
+  constructor creates objects via code, taking the name of the class as a parameter and returning
+  the created object.
 
 API Reference
 
@@ -11087,9 +11411,17 @@ Properties
 
 Archivable
 
-This property determines whether the instance should be included when the experience is published or saved, or when [Clone()](https://create.roblox.com/docs/reference/engine/classes/Instance#Clone) is called on one of the instance's ancestors. Calling [Clone()](https://create.roblox.com/docs/reference/engine/classes/Instance#Clone) directly on an instance will return nil if that instance is not [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable).
+This property determines whether the instance should be included when the experience is published or
+  saved, or when [Clone()](https://create.roblox.com/docs/reference/engine/classes/Instance#Clone)
+  is called on one of the instance's ancestors. Calling
+  [Clone()](https://create.roblox.com/docs/reference/engine/classes/Instance#Clone) directly on an
+  instance will return nil if that instance is not
+  [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable).
 
-Copying an object in Studio using the Duplicate or Copy/Paste options will ignore its own [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable) property and set [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable) to true for the copy.
+Copying an object in Studio using the Duplicate or Copy/Paste options will ignore its own
+  [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable) property
+  and set [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable)
+  to true for the copy.
 
 Code Samples
 
@@ -11106,25 +11438,38 @@ Capabilities
 
 The set of capabilities allowed to be used for scripts inside this container.
 
-The set of capabilities allowed to be used for scripts inside this instance. For the capabilities to take effect, [Instance.Sandboxed](https://create.roblox.com/docs/reference/engine/classes/Instance#Sandboxed) property must be enabled.
+The set of capabilities allowed to be used for scripts inside this instance. For the capabilities to
+  take effect,
+  [Instance.Sandboxed](https://create.roblox.com/docs/reference/engine/classes/Instance#Sandboxed)
+  property must be enabled.
 
-This property is used by an experimental feature. See [script capabilities](https://create.roblox.com/docs/scripting/capabilities) for further details.
+This property is used by an experimental feature. See [script
+  capabilities](https://create.roblox.com/docs/scripting/capabilities) for further details.
 
 IsInSandbox
 
 Indicates whether the instance is inside a sandboxed container.
 
-This read-only property returns true if the instance is contained within a sandboxed container — that is, if the instance itself or any of its ancestors has [Instance.Sandboxed](https://create.roblox.com/docs/reference/engine/classes/Instance#Sandboxed) enabled. Otherwise it returns false.
+This read-only property returns true if the instance is contained within a sandboxed container —
+  that is, if the instance itself or any of its ancestors has
+  [Instance.Sandboxed](https://create.roblox.com/docs/reference/engine/classes/Instance#Sandboxed)
+  enabled. Otherwise it returns false.
 
-This property is not scriptable and is only visible in Studio's Properties window. See [script capabilities](https://create.roblox.com/docs/scripting/capabilities) for further details.
+This property is not scriptable and is only visible in Studio's Properties window. See [script
+  capabilities](https://create.roblox.com/docs/scripting/capabilities) for further details.
 
 Name
 
-A non-unique identifier of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance).
+A non-unique identifier of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance).
 
-A non-unique identifier of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance). Names are used to keep the object hierarchy organized, along with allowing scripts to access specific objects. The name of an instance cannot exceed 100 characters in size.
+A non-unique identifier of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance). Names are used to
+  keep the object hierarchy organized, along with allowing scripts to access specific objects. The
+  name of an instance cannot exceed 100 characters in size.
 
-The name of an object is often used to access the object through the data model hierarchy using the following methods:
+The name of an object is often used to access the object through the data model hierarchy using the
+  following methods:
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11134,31 +11479,59 @@ local baseplate = Workspace["Baseplate"]
 local baseplate = Workspace:FindFirstChild("BasePlate")
 ```
 
-In order to make an object accessible using the dot operator (.), its name must start with an underscore or letter, and the rest of the name can only contain letters, numbers, or underscores (no other special characters). If an object's name does not follow this syntax, it will not be accessible using the dot operator and Luau will not interpret its name as an identifier.
+In order to make an object accessible using the dot operator (.), its name must start with an
+  underscore or letter, and the rest of the name can only contain letters, numbers, or underscores
+  (no other special characters). If an object's name does not follow this syntax, it will not be
+  accessible using the dot operator and Luau will not interpret its name as an identifier.
 
-If more than one object with the same name are siblings, any attempt to index an object by that name will return only one of the objects, similar to [Instance:FindFirstChild()](https://create.roblox.com/docs/reference/engine/classes/Instance#FindFirstChild), but not always the desired object. If a specific object needs to be accessed through code, it's recommended to give it a unique name or guarantee that none of its siblings share the same name.
+If more than one object with the same name are siblings, any attempt to index an object by that name
+  will return only one of the objects, similar to [Instance:FindFirstChild()](https://create.roblox.
+  com/docs/reference/engine/classes/Instance#FindFirstChild), but not always the desired object. If
+  a specific object needs to be accessed through code, it's recommended to give it a unique name or
+  guarantee that none of its siblings share the same name.
 
-See also [Instance:GetFullName()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetFullName) to obtain a full name including the object's hierarchy.
+See also [Instance:GetFullName()](https://create.roblox.com/docs/reference/engine/classes/Instance#G
+  etFullName) to obtain a full name including the object's hierarchy.
 
 Parent
 
-Determines the hierarchical parent of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance).
+Determines the hierarchical parent of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance).
 
-The Parent property determines the hierarchical parent of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance). The following terminology is commonly used when talking about how this property is set:
+The Parent property determines the hierarchical parent of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance). The following
+  terminology is commonly used when talking about how this property is set:
 
 - An object is a child of, or is parented to, another object when its Parent is set to that object.
-- The descendants of an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) are the children of that object, plus the descendants of the children as well.
-- The ancestors of an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) are all the objects that the instance is a descendant of.
+- The descendants of an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance)
+  are the children of that object, plus the descendants of the children as well.
+- The ancestors of an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance)
+  are all the objects that the instance is a descendant of.
 
-It is from the Parent property that many other API members get their name, such as [GetChildren()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetChildren) and [FindFirstChild()](https://create.roblox.com/docs/reference/engine/classes/Instance#FindFirstChild). This property is also used to manage whether an object exists in the experience or needs to be removed. As long as an object's parent is in the [DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel), is stored in a variable, or is referenced by another object's property, the object remains in the experience; otherwise, the object will automatically be removed.
+It is from the Parent property that many other API members get their name, such as
+  [GetChildren()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetChildren) and 
+  [FindFirstChild()](https://create.roblox.com/docs/reference/engine/classes/Instance#FindFirstChild
+  ). This property is also used to manage whether an object exists in the experience or needs to be
+  removed. As long as an object's parent is in the
+  [DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel), is stored in a
+  variable, or is referenced by another object's property, the object remains in the experience;
+  otherwise, the object will automatically be removed.
 
-Calling [Destroy()](https://create.roblox.com/docs/reference/engine/classes/Instance#Destroy) will set the Parent of an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) and all of its descendants to nil, and also lock the Parent property. An error is raised when setting the Parent of a destroyed object.
+Calling [Destroy()](https://create.roblox.com/docs/reference/engine/classes/Instance#Destroy) will
+  set the Parent of an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance)
+  and all of its descendants to nil, and also lock the Parent property. An error is raised when
+  setting the Parent of a destroyed object.
 
-Newly created objects using [Instance.new()](https://create.roblox.com/docs/reference/engine/datatypes/Instance#new) will not have a parent, and usually will not be visible or function until one is set.
+Newly created objects using
+  [Instance.new()](https://create.roblox.com/docs/reference/engine/datatypes/Instance#new) will not
+  have a parent, and usually will not be visible or function until one is set.
 
 #### Object Replication
 
-An object created by the server will not replicate to clients until it is parented to some object that is replicated. When creating an object and setting many properties, it's recommended to set the Parent property last. This ensures the object replicates once, instead of replicating many property changes.
+An object created by the server will not replicate to clients until it is parented to some object
+  that is replicated. When creating an object and setting many properties, it's recommended to set
+  the Parent property last. This ensures the object replicates once, instead of replicating many
+  property changes.
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11169,25 +11542,47 @@ part.Position = Vector3.new(0, 10, 0)
 part.Parent = Workspace
 ```
 
-However, if parenting parts to a [Model](https://create.roblox.com/docs/reference/engine/classes/Model) whose parent hasn't been set yet, parenting each part to that model is acceptable since the model would not have replicated.
+However, if parenting parts to a
+  [Model](https://create.roblox.com/docs/reference/engine/classes/Model) whose parent hasn't been
+  set yet, parenting each part to that model is acceptable since the model would not have
+  replicated.
 
 PredictionMode
 
 Reflects the client-side prediction mode applied to the instance under server-authoritative physics.
 
-This property reflects the [Enum.PredictionMode](https://create.roblox.com/docs/reference/engine/enums/PredictionMode) currently applied to the instance, which determines whether the instance's state is predicted on the client ahead of the authoritative server state under server-authoritative physics. It defaults to [Automatic](https://create.roblox.com/docs/reference/engine/enums/PredictionMode).
+This property reflects the
+  [Enum.PredictionMode](https://create.roblox.com/docs/reference/engine/enums/PredictionMode)
+  currently applied to the instance, which determines whether the instance's state is predicted on
+  the client ahead of the authoritative server state under server-authoritative physics. It defaults
+  to [Automatic](https://create.roblox.com/docs/reference/engine/enums/PredictionMode).
 
-This property is read-only and cannot be assigned directly from a script; the prediction mode is set through [RunService:SetPredictionMode()](https://create.roblox.com/docs/reference/engine/classes/RunService#SetPredictionMode). The property is shown in Studio's Properties window only when the experience uses server-authoritative physics.
+This property is read-only and cannot be assigned directly from a script; the prediction mode is set
+  through [RunService:SetPredictionMode()](https://create.roblox.com/docs/reference/engine/classes/R
+  unService#SetPredictionMode). The property is shown in Studio's Properties window only when the
+  experience uses server-authoritative physics.
 
-- [Automatic](https://create.roblox.com/docs/reference/engine/enums/PredictionMode) (default) — the engine automatically decides whether to predict the instance. Currently, only [BaseParts](https://create.roblox.com/docs/reference/engine/classes/BasePart) near the local player character's [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid) are predicted, within a dynamic radius that grows and shrinks based on the device's capacity to handle the simulation load.
-- [On](https://create.roblox.com/docs/reference/engine/enums/PredictionMode) — the instance is always predicted. If it is a [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart), its physics properties are predicted ahead of the replicated authoritative server state, and mismatches in the instance's attributes between the client and server cause a rollback and resimulation.
-- [Off](https://create.roblox.com/docs/reference/engine/enums/PredictionMode) — the instance is not predicted, and regular network ownership semantics apply.
+- [Automatic](https://create.roblox.com/docs/reference/engine/enums/PredictionMode) (default) — the
+  engine automatically decides whether to predict the instance. Currently, only
+  [BaseParts](https://create.roblox.com/docs/reference/engine/classes/BasePart) near the local
+  player character's [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid)
+  are predicted, within a dynamic radius that grows and shrinks based on the device's capacity to
+  handle the simulation load.
+- [On](https://create.roblox.com/docs/reference/engine/enums/PredictionMode) — the instance is
+  always predicted. If it is a
+  [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart), its physics
+  properties are predicted ahead of the replicated authoritative server state, and mismatches in the
+  instance's attributes between the client and server cause a rollback and resimulation.
+- [Off](https://create.roblox.com/docs/reference/engine/enums/PredictionMode) — the instance is not
+  predicted, and regular network ownership semantics apply.
 
 Sandboxed
 
 When enabled, the instance can only access abilities in its Capabilities list.
 
-Turns the instance to be a sandboxed container, an experimental feature which limits the actions that scripts inside a particular container can perform. See [script capabilities](https://create.roblox.com/docs/scripting/capabilities) for further details.
+Turns the instance to be a sandboxed container, an experimental feature which limits the actions
+  that scripts inside a particular container can perform. See [script
+  capabilities](https://create.roblox.com/docs/scripting/capabilities) for further details.
 
 UniqueId
 
@@ -11195,7 +11590,10 @@ A unique identifier for the instance.
 
 Instance.UniqueId:UniqueId
 
-A unique identifier for the instance, distinct from [Instance.Name](https://create.roblox.com/docs/reference/engine/classes/Instance#Name) which is not necessarily unique. This property is visible in the Properties window in Studio but is not readable or writable from scripts.
+A unique identifier for the instance, distinct from
+  [Instance.Name](https://create.roblox.com/docs/reference/engine/classes/Instance#Name) which is
+  not necessarily unique. This property is visible in the Properties window in Studio but is not
+  readable or writable from scripts.
 
 Methods
 
@@ -11213,12 +11611,24 @@ Parameters
 Returns
 ()
 
-This method applies a tag to the instance, with no effect if the tag is already applied. Successfully adding a tag will fire a signal created by [CollectionService:GetInstanceAddedSignal()](https://create.roblox.com/docs/reference/engine/classes/CollectionService#GetInstanceAddedSignal) with the given tag.
+This method applies a tag to the instance, with no effect if the tag is already applied.
+  Successfully adding a tag will fire a signal created by [CollectionService:GetInstanceAddedSignal(
+  )](https://create.roblox.com/docs/reference/engine/classes/CollectionService#GetInstanceAddedSigna
+  l) with the given tag.
 
 #### Warnings
 
-- An instance's tags that were added client-side will be dropped if the server later adds or removes a tag on that instance because the server replicates all tags together and overwrites previous tags.
-- When tagging an instance, it is common that some resources are used to give the tag its functionality, for example event connections or tables. To prevent memory leaks, it's a good idea to clean these up (disconnect, set to nil, etc.) when no longer needed for a tag. Do this when calling [Instance:RemoveTag()](https://create.roblox.com/docs/reference/engine/classes/Instance#RemoveTag), calling [Instance:Destroy()](https://create.roblox.com/docs/reference/engine/classes/Instance#Destroy), or in a function connected to a signal returned by [CollectionService:GetInstanceRemovedSignal()](https://create.roblox.com/docs/reference/engine/classes/CollectionService#GetInstanceRemovedSignal).
+- An instance's tags that were added client-side will be dropped if the server later adds or removes
+  a tag on that instance because the server replicates all tags together and overwrites previous
+  tags.
+- When tagging an instance, it is common that some resources are used to give the tag its
+  functionality, for example event connections or tables. To prevent memory leaks, it's a good idea
+  to clean these up (disconnect, set to nil, etc.) when no longer needed for a tag. Do this when
+  calling [Instance:RemoveTag()](https://create.roblox.com/docs/reference/engine/classes/Instance#Re
+  moveTag), calling
+  [Instance:Destroy()](https://create.roblox.com/docs/reference/engine/classes/Instance#Destroy), or
+  in a function connected to a signal returned by [CollectionService:GetInstanceRemovedSignal()](htt
+  ps://create.roblox.com/docs/reference/engine/classes/CollectionService#GetInstanceRemovedSignal).
 
 ClearAllChildren
 
@@ -11250,7 +11660,13 @@ part:ClearAllChildren()
 print("Children:", #part:GetChildren())  --> Children: 0
 ```
 
-If you do not wish to destroy all children and descendants, use either [Instance:GetChildren()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetChildren) or [Instance:GetDescendants()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetDescendants) to loop through those children/descendants and select what to destroy. For example, the following code sample will destroy all [BaseParts](https://create.roblox.com/docs/reference/engine/classes/BasePart) descending from a [Model](https://create.roblox.com/docs/reference/engine/classes/Model):
+If you do not wish to destroy all children and descendants, use either [Instance:GetChildren()](http
+  s://create.roblox.com/docs/reference/engine/classes/Instance#GetChildren) or [Instance:GetDescenda
+  nts()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetDescendants) to loop
+  through those children/descendants and select what to destroy. For example, the following code
+  sample will destroy all
+  [BaseParts](https://create.roblox.com/docs/reference/engine/classes/BasePart) descending from a
+  [Model](https://create.roblox.com/docs/reference/engine/classes/Model):
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11266,14 +11682,25 @@ end
 
 Clone
 
-Create a copy of an instance and all its descendants, ignoring instances that are not [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable).
+Create a copy of an instance and all its descendants, ignoring instances that are not
+  [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable).
 
-Clone() creates a copy of an instance and all of its descendants, ignoring all instances that are not [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable). The copy of the root instance is returned by this method and its [Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent) is set to nil. Note that if the instance itself has [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable) set to false, this method will return nil.
+Clone() creates a copy of an instance and all of its descendants, ignoring all instances that are
+  not [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable). The
+  copy of the root instance is returned by this method and its
+  [Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent) is set to nil.
+  Note that if the instance itself has
+  [Archivable](https://create.roblox.com/docs/reference/engine/classes/Instance#Archivable) set to
+  false, this method will return nil.
 
-If a reference property such as [ObjectValue.Value](https://create.roblox.com/docs/reference/engine/classes/ObjectValue#Value) is set in a cloned instance, the value of the copy's property depends on the original's value:
+If a reference property such as
+  [ObjectValue.Value](https://create.roblox.com/docs/reference/engine/classes/ObjectValue#Value) is
+  set in a cloned instance, the value of the copy's property depends on the original's value:
 
-- If a reference property refers to an instance that was also cloned, the copy will refer to the copy.
-- If a reference property refers to an instance that was not cloned, the same value is maintained in the copy.
+- If a reference property refers to an instance that was also cloned, the copy will refer to the
+  copy.
+- If a reference property refers to an instance that was not cloned, the same value is maintained in
+  the copy.
 
 Code Samples
 
@@ -11302,11 +11729,18 @@ Instance:Destroy():()
 Returns
 ()
 
-Sets the [Instance.Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent) property to nil, locks the [Instance.Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent) property, disconnects all connections, and calls Destroy() on all children. This method is the correct way to dispose of objects that are no longer required.
+Sets the [Instance.Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent)
+  property to nil, locks the
+  [Instance.Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent)
+  property, disconnects all connections, and calls Destroy() on all children. This method is the
+  correct way to dispose of objects that are no longer required.
 
-Disposing of unneeded objects is important, since unnecessary objects and connections in a place use up memory which can lead to serious performance issues over time.
+Disposing of unneeded objects is important, since unnecessary objects and connections in a place use
+  up memory which can lead to serious performance issues over time.
 
-As a best practice after calling Destroy() on an object, set any variables referencing the object (or its descendants) to nil. This prevents your code from accessing anything to do with the object.
+As a best practice after calling Destroy() on an object, set any variables referencing the object
+  (or its descendants) to nil. This prevents your code from accessing anything to do with the
+  object.
 
 ```luau
 local part = Instance.new("Part")
@@ -11318,7 +11752,12 @@ print(part.Name)  --> "Hello, world"
 part = nil
 ```
 
-Once an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) has been destroyed by this method, it cannot be reused because the [Instance.Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent) property is locked. To temporarily remove an object instead of destroying it, set [Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent) to nil. For example:
+Once an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) has been
+  destroyed by this method, it cannot be reused because the
+  [Instance.Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent)
+  property is locked. To temporarily remove an object instead of destroying it, set
+  [Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent) to nil. For
+  example:
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11328,13 +11767,16 @@ task.wait(2)
 object.Parent = Workspace
 ```
 
-To destroy an object after a set amount of time, use [Debris:AddItem()](https://create.roblox.com/docs/reference/engine/classes/Debris#AddItem).
+To destroy an object after a set amount of time, use
+  [Debris:AddItem()](https://create.roblox.com/docs/reference/engine/classes/Debris#AddItem).
 
 Code Samples
 
 Instance:Destroy()
 
-Demonstrates destroying a Part using the [Instance:Destroy()](https://create.roblox.com/docs/reference/engine/classes/Instance#Destroy) function.
+Demonstrates destroying a Part using the
+  [Instance:Destroy()](https://create.roblox.com/docs/reference/engine/classes/Instance#Destroy)
+  function.
 
 This function is the correct way to dispose of objects that are no longer required.
 
@@ -11346,7 +11788,9 @@ part:Destroy()
 
 FindFirstChild
 
-Returns the first child of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) found with the given name.
+Returns the first child of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) found with the given
+  name.
 
 Parameters
 
@@ -11354,11 +11798,16 @@ Parameters
 |---|
 | recursive:[boolean](https://create.roblox.com/docs/luau/booleans) Default Value: false Whether or not the search should be conducted recursively. |
 
-Returns the first child of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) with the given name, or nil if no such child exists. If the optional recursive argument is true, this method searches all descendants rather than only the immediate children of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance).
+Returns the first child of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) with the given name,
+  or nil if no such child exists. If the optional recursive argument is true, this method searches
+  all descendants rather than only the immediate children of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance).
 
 #### Checking the Existence of an Object
 
-FindFirstChild() is necessary if you need to verify an object exists before continuing. Attempting to index a child by name using the dot operator throws an error if the child doesn't exist.
+FindFirstChild() is necessary if you need to verify an object exists before continuing. Attempting
+  to index a child by name using the dot operator throws an error if the child doesn't exist.
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11367,7 +11816,8 @@ local Workspace = game:GetService("Workspace")
 Workspace.Part.Transparency = 0.5
 ```
 
-A better approach is to use FindFirstChild() to first check for Part, then use an if statement to run code that needs it.
+A better approach is to use FindFirstChild() to first check for Part, then use an if statement to
+  run code that needs it.
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11380,9 +11830,20 @@ end
 
 #### Finding a Child Whose Name Matches a Property
 
-Sometimes the [Name](https://create.roblox.com/docs/reference/engine/classes/Instance#Name) of an object is the same as that of a property of its [Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent). When using the dot operator, properties take precedence over children if they share a name.
+Sometimes the [Name](https://create.roblox.com/docs/reference/engine/classes/Instance#Name) of an
+  object is the same as that of a property of its
+  [Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent). When using the
+  dot operator, properties take precedence over children if they share a name.
 
-In the following example, a [Folder](https://create.roblox.com/docs/reference/engine/classes/Folder) called Color is added to a [Part](https://create.roblox.com/docs/reference/engine/classes/Part), which also has the [Part.Color](https://create.roblox.com/docs/reference/engine/classes/Part#Color) property. Notice that part.Color refers to the [Color3](https://create.roblox.com/docs/reference/engine/datatypes/Color3) property value, not the child [Folder](https://create.roblox.com/docs/reference/engine/classes/Folder) instance. A benefit of using [FindFirstChild()](https://create.roblox.com/docs/reference/engine/classes/Instance#FindFirstChild) is that the introduction of new properties does not impose a risk on your code.
+In the following example, a [Folder](https://create.roblox.com/docs/reference/engine/classes/Folder)
+  called Color is added to a [Part](https://create.roblox.com/docs/reference/engine/classes/Part),
+  which also has the
+  [Part.Color](https://create.roblox.com/docs/reference/engine/classes/Part#Color) property. Notice
+  that part.Color refers to the
+  [Color3](https://create.roblox.com/docs/reference/engine/datatypes/Color3) property value, not the
+  child [Folder](https://create.roblox.com/docs/reference/engine/classes/Folder) instance. A benefit
+  of using [FindFirstChild()](https://create.roblox.com/docs/reference/engine/classes/Instance#FindF
+  irstChild) is that the introduction of new properties does not impose a risk on your code.
 
 ```luau
 local part = Instance.new("Part")
@@ -11395,13 +11856,23 @@ local c2 = part:FindFirstChild("Color")  -- The child folder
 
 #### Performance Notes
 
-[FindFirstChild()](https://create.roblox.com/docs/reference/engine/classes/Instance#FindFirstChild) takes about 20% longer than using the dot operator and almost 8 times longer than simply storing a reference to an object. Therefore, you should avoid calling it in performance-dependent code such as in tight loops or functions connected to [RunService.Heartbeat](https://create.roblox.com/docs/reference/engine/classes/RunService#Heartbeat) and [RunService.PreRender](https://create.roblox.com/docs/reference/engine/classes/RunService#PreRender). Instead, store the result in a variable, or consider using [ChildAdded](https://create.roblox.com/docs/reference/engine/classes/Instance#ChildAdded) or [WaitForChild()](https://create.roblox.com/docs/reference/engine/classes/Instance#WaitForChild) to detect when a child of a given name becomes available.
+[FindFirstChild()](https://create.roblox.com/docs/reference/engine/classes/Instance#FindFirstChild)
+  takes about 20% longer than using the dot operator and almost 8 times longer than simply storing a
+  reference to an object. Therefore, you should avoid calling it in performance-dependent code such
+  as in tight loops or functions connected to [RunService.Heartbeat](https://create.roblox.com/docs/
+  reference/engine/classes/RunService#Heartbeat) and [RunService.PreRender](https://create.roblox.co
+  m/docs/reference/engine/classes/RunService#PreRender). Instead, store the result in a variable, or
+  consider using
+  [ChildAdded](https://create.roblox.com/docs/reference/engine/classes/Instance#ChildAdded) or
+  [WaitForChild()](https://create.roblox.com/docs/reference/engine/classes/Instance#WaitForChild) to
+  detect when a child of a given name becomes available.
 
 Code Samples
 
 Instance:FindFirstChild
 
-The below would look in Workspace for an object name "Brick". If found, it will change the name of the object to "Foo".
+The below would look in Workspace for an object name "Brick". If found, it will change the name of
+  the object to "Foo".
 
 ```luau
 local found = workspace:FindFirstChild("Brick")
@@ -11413,9 +11884,18 @@ end
 
 FindFirstChildOfClass
 
-Returns the first child of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) whose [ClassName](https://create.roblox.com/docs/reference/engine/classes/Object#ClassName) is equal to the given class name.
+Returns the first child of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) whose
+  [ClassName](https://create.roblox.com/docs/reference/engine/classes/Object#ClassName) is equal to
+  the given class name.
 
-Returns the first child of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) whose [ClassName](https://create.roblox.com/docs/reference/engine/classes/Object#ClassName) is equal to the given className. Unlike [Instance:FindFirstChildWhichIsA()](https://create.roblox.com/docs/reference/engine/classes/Instance#FindFirstChildWhichIsA), this method only returns objects whose class matches className, ignoring class inheritance. If no matching child is found, this method returns nil.
+Returns the first child of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) whose
+  [ClassName](https://create.roblox.com/docs/reference/engine/classes/Object#ClassName) is equal to
+  the given className. Unlike [Instance:FindFirstChildWhichIsA()](https://create.roblox.com/docs/ref
+  erence/engine/classes/Instance#FindFirstChildWhichIsA), this method only returns objects whose
+  class matches className, ignoring class inheritance. If no matching child is found, this method
+  returns nil.
 
 Code Samples
 
@@ -11445,11 +11925,19 @@ Parameters
 |---|
 | recursive:[boolean](https://create.roblox.com/docs/luau/booleans) Default Value: false Whether or not the search should be conducted recursively. |
 
-Returns the first child of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) for whom [Object:IsA()](https://create.roblox.com/docs/reference/engine/classes/Object#IsA) returns true for the given className.
+Returns the first child of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) for whom
+  [Object:IsA()](https://create.roblox.com/docs/reference/engine/classes/Object#IsA) returns true
+  for the given className.
 
-If no matching child is found, this method returns nil. If the optional recursive argument is true, this method searches all descendants rather than only the immediate children of the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance).
+If no matching child is found, this method returns nil. If the optional recursive argument is true,
+  this method searches all descendants rather than only the immediate children of the
+  [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance).
 
-Unlike [Instance:FindFirstChildOfClass()](https://create.roblox.com/docs/reference/engine/classes/Instance#FindFirstChildOfClass), this method uses [Object:IsA()](https://create.roblox.com/docs/reference/engine/classes/Object#IsA) which respects class inheritance. For example:
+Unlike [Instance:FindFirstChildOfClass()](https://create.roblox.com/docs/reference/engine/classes/In
+  stance#FindFirstChildOfClass), this method uses
+  [Object:IsA()](https://create.roblox.com/docs/reference/engine/classes/Object#IsA) which respects
+  class inheritance. For example:
 
 ```luau
 print(part:IsA("Part")) --> true
@@ -11457,21 +11945,32 @@ print(part:IsA("BasePart")) --> true
 print(part:IsA("Instance")) --> true
 ```
 
-Therefore, the following code sample will return the first [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart) child, regardless of if it is a [WedgePart](https://create.roblox.com/docs/reference/engine/classes/WedgePart), [MeshPart](https://create.roblox.com/docs/reference/engine/classes/MeshPart) or [Part](https://create.roblox.com/docs/reference/engine/classes/Part).
+Therefore, the following code sample will return the first
+  [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart) child, regardless of
+  if it is a [WedgePart](https://create.roblox.com/docs/reference/engine/classes/WedgePart),
+  [MeshPart](https://create.roblox.com/docs/reference/engine/classes/MeshPart) or
+  [Part](https://create.roblox.com/docs/reference/engine/classes/Part).
 
 ```luau
 local part = object:FindFirstChildWhichIsA("BasePart")
 ```
 
-Developers looking for a child by name, should use [Instance:FindFirstChild()](https://create.roblox.com/docs/reference/engine/classes/Instance#FindFirstChild) instead.
+Developers looking for a child by name, should use [Instance:FindFirstChild()](https://create.roblox
+  .com/docs/reference/engine/classes/Instance#FindFirstChild) instead.
 
 GetActor
 
-Returns the [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor) associated with the Instance, if any.
+Returns the [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor) associated with
+  the Instance, if any.
 
 Instance:GetActor():[Actor](https://create.roblox.com/docs/reference/engine/classes/Actor)?
 
-If the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) is an [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor), the [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor) itself is returned. Otherwise, its closest ancestor [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor) is returned. If no ancestor is an [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor), the result is nil.
+If the [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) is an
+  [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor), the
+  [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor) itself is returned.
+  Otherwise, its closest ancestor
+  [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor) is returned. If no ancestor
+  is an [Actor](https://create.roblox.com/docs/reference/engine/classes/Actor), the result is nil.
 
 GetAttribute
 
@@ -11487,11 +11986,14 @@ Parameters
 Returns
 Variant
 
-The value which has been assigned to the given attribute name. If no attribute has been assigned, nil is returned.
+The value which has been assigned to the given attribute name. If no attribute has been assigned,
+  nil is returned.
 
-This method returns the value which has been assigned to the given attribute name. If no attribute has been assigned, nil is returned.
+This method returns the value which has been assigned to the given attribute name. If no attribute
+  has been assigned, nil is returned.
 
-For example, the following code snippet sets and then gets the value of the instance's InitialPosition attribute:
+For example, the following code snippet sets and then gets the value of the instance's
+  InitialPosition attribute:
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11503,8 +12005,10 @@ local initialPosition = instance:GetAttribute("InitialPosition")
 print(initialPosition)
 ```
 
-- [Instance:SetAttribute()](https://create.roblox.com/docs/reference/engine/classes/Instance#SetAttribute) which sets the attribute with the given name to the given value.
-- [Instance:GetAttributes()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetAttributes) which returns a dictionary of key‑value pairs for each of the instance's attributes.
+- [Instance:SetAttribute()](https://create.roblox.com/docs/reference/engine/classes/Instance#SetAttr
+  ibute) which sets the attribute with the given name to the given value.
+- [Instance:GetAttributes()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetAtt
+  ributes) which returns a dictionary of key‑value pairs for each of the instance's attributes.
 
 GetAttributeChangedSignal
 
@@ -11519,11 +12023,19 @@ Returns
 
 An event that fires when the given attribute changes.
 
-This method returns an event that behaves exactly like the [Changed](https://create.roblox.com/docs/reference/engine/classes/Object#Changed) event, except that it only fires when the specific given attribute changes; effectively it is similar to [GetPropertyChangedSignal()](https://create.roblox.com/docs/reference/engine/classes/Object#GetPropertyChangedSignal) but for attributes.
+This method returns an event that behaves exactly like the
+  [Changed](https://create.roblox.com/docs/reference/engine/classes/Object#Changed) event, except
+  that it only fires when the specific given attribute changes; effectively it is similar to [GetPro
+  pertyChangedSignal()](https://create.roblox.com/docs/reference/engine/classes/Object#GetPropertyCh
+  angedSignal) but for attributes.
 
-It's generally a good idea to use this method instead of a connection to [Changed](https://create.roblox.com/docs/reference/engine/classes/Object#Changed) with a function that checks the attribute name. Subsequent calls to this method on the same object with the same attribute name return the same event.
+It's generally a good idea to use this method instead of a connection to
+  [Changed](https://create.roblox.com/docs/reference/engine/classes/Object#Changed) with a function
+  that checks the attribute name. Subsequent calls to this method on the same object with the same
+  attribute name return the same event.
 
-The following code example returns a signal that fires the function attributeChanged() when the part's InitialPosition attribute changes:
+The following code example returns a signal that fires the function attributeChanged() when the
+  part's InitialPosition attribute changes:
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11538,7 +12050,8 @@ end
 part:GetAttributeChangedSignal("InitialPosition"):Connect(attributeChanged)
 ```
 
-See also [Instance.AttributeChanged](https://create.roblox.com/docs/reference/engine/classes/Instance#AttributeChanged) which fires whenever any attribute is changed on the instance.
+See also [Instance.AttributeChanged](https://create.roblox.com/docs/reference/engine/classes/Instanc
+  e#AttributeChanged) which fires whenever any attribute is changed on the instance.
 
 GetAttributes
 
@@ -11546,9 +12059,11 @@ Returns a dictionary of the instance's attributes.
 
 Returns
 
-A dictionary of string → variant pairs for each attribute where the string is the name of the attribute and the variant is a non-nil value.
+A dictionary of string → variant pairs for each attribute where the string is the name of the
+  attribute and the variant is a non-nil value.
 
-This method returns a dictionary of key‑value pairs for each attribute where the key is the attribute's name and the value is a non‑nil value.
+This method returns a dictionary of key‑value pairs for each attribute where the key is the
+  attribute's name and the value is a non‑nil value.
 
 For example, the following code snippet outputs an instance's attributes and values:
 
@@ -11564,7 +12079,8 @@ for name, value in part:GetAttributes() do
 end
 ```
 
-See also [Instance:GetAttribute()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetAttribute) which returns the value that has been assigned to the given attribute name.
+See also [Instance:GetAttribute()](https://create.roblox.com/docs/reference/engine/classes/Instance#
+  GetAttribute) which returns the value that has been assigned to the given attribute name.
 
 GetChildren
 
@@ -11577,7 +12093,10 @@ Instances
 
 An array containing the instance's children.
 
-Returns an array (a numerically indexed table) containing all of the instance's direct children, or every [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) whose [Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent) is equal to the object. The array can be iterated upon using either a numeric or generic for loop:
+Returns an array (a numerically indexed table) containing all of the instance's direct children, or
+  every [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) whose
+  [Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent) is equal to the
+  object. The array can be iterated upon using either a numeric or generic for loop:
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11600,9 +12119,13 @@ for i, child in children do
 end
 ```
 
-Note that the returned array is not sorted in any particular order, so manual sorting (for example using [table.sort()](https://create.roblox.com/docs/reference/engine/libraries/table#sort)) is advised for sorting the children returned by this method.
+Note that the returned array is not sorted in any particular order, so manual sorting (for example
+  using [table.sort()](https://create.roblox.com/docs/reference/engine/libraries/table#sort)) is
+  advised for sorting the children returned by this method.
 
-See also the [GetDescendants()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetDescendants) method.
+See also the
+  [GetDescendants()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetDescendants
+  ) method.
 
 Code Samples
 
@@ -11633,9 +12156,15 @@ The Debug ID string.
 
 Returns a coded string of the debug ID used internally by Roblox. Note that:
 
-- This item is protected. Attempting to use it in a [Script](https://create.roblox.com/docs/reference/engine/classes/Script) or [LocalScript](https://create.roblox.com/docs/reference/engine/classes/LocalScript) will cause an error.
-- A debug ID is an ID used in debugging processes. It allows a debugger to read each instruction before an application processes it. All objects in Roblox act like processes and each run instructions (or 'code') that can be debugged if needed.
-- This can be helpful for plugins which need to distinguish similar objects from one-another (such as objects that share the same name).
+- This item is protected. Attempting to use it in a
+  [Script](https://create.roblox.com/docs/reference/engine/classes/Script) or
+  [LocalScript](https://create.roblox.com/docs/reference/engine/classes/LocalScript) will cause an
+  error.
+- A debug ID is an ID used in debugging processes. It allows a debugger to read each instruction
+  before an application processes it. All objects in Roblox act like processes and each run
+  instructions (or 'code') that can be debugged if needed.
+- This can be helpful for plugins which need to distinguish similar objects from one-another (such
+  as objects that share the same name).
 
 Code Samples
 
@@ -11658,15 +12187,25 @@ Instances
 
 An array containing the instance's descendants.
 
-This object method returns an array that contains all of the descendants of that object. Unlike [Instance:GetChildren()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetChildren), which only returns the immediate children of an object, this method finds every child of the object, every child of those children, and so on.
+This object method returns an array that contains all of the descendants of that object. Unlike [Ins
+  tance:GetChildren()](https://create.roblox.com/docs/reference/engine/classes/Instance#GetChildren)
+  , which only returns the immediate children of an object, this method finds every child of the
+  object, every child of those children, and so on.
 
-Note that the returned array is not sorted in any particular order, so manual sorting (for example using [table.sort()](https://create.roblox.com/docs/reference/engine/libraries/table#sort)) is advised for sorting the descendants returned by this method. Also consdier the [QueryDescendants()](https://create.roblox.com/docs/reference/engine/classes/Instance#QueryDescendants) method to query descendants by a combination of selectors and combinators.
+Note that the returned array is not sorted in any particular order, so manual sorting (for example
+  using [table.sort()](https://create.roblox.com/docs/reference/engine/libraries/table#sort)) is
+  advised for sorting the descendants returned by this method. Also consdier the [QueryDescendants()
+  ](https://create.roblox.com/docs/reference/engine/classes/Instance#QueryDescendants) method to
+  query descendants by a combination of selectors and combinators.
 
 Code Samples
 
 Instance:GetDescendants
 
-GetDescendants is often used to do something to all the descendants that are a particular type of object. The code in this example uses GetDescendants and [Instance:IsA()](https://create.roblox.com/docs/reference/engine/classes/Instance#IsA) to find all of the parts in the workspace and turns them green.
+GetDescendants is often used to do something to all the descendants that are a particular type of
+  object. The code in this example uses GetDescendants and
+  [Instance:IsA()](https://create.roblox.com/docs/reference/engine/classes/Instance#IsA) to find all
+  of the parts in the workspace and turns them green.
 
 ```luau
 local descendants = workspace:GetDescendants()
@@ -11684,19 +12223,188 @@ GetFullName
 
 Returns a string describing the instance's ancestry.
 
-Returns a string describing the instance's ancestry. The string is a concatenation of the [Name](https://create.roblox.com/docs/reference/engine/classes/Instance#Name) of the object and its ancestors, separated by periods. The [DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel) (game) is not considered. For example, a [Part](https://create.roblox.com/docs/reference/engine/classes/Part) in the [Workspace](https://create.roblox.com/docs/reference/engine/classes/Workspace) may return [Workspace.Part](https://create.roblox.com/docs/reference/engine/classes/Workspace#Part).
+Returns a string describing the instance's ancestry. The string is a concatenation of the
+  [Name](https://create.roblox.com/docs/reference/engine/classes/Instance#Name) of the object and
+  its ancestors, separated by periods. The
+  [DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel) (game) is not
+  considered. For example, a [Part](https://create.roblox.com/docs/reference/engine/classes/Part) in
+  the [Workspace](https://create.roblox.com/docs/reference/engine/classes/Workspace) may return
+  [Workspace.Part](https://create.roblox.com/docs/reference/engine/classes/Workspace#Part).
 
-When called on an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) that is not a descendant of the [DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel), this method considers all ancestors up to and including the topmost one without a [Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent).
+When called on an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) that
+  is not a descendant of the
+  [DataModel](https://create.roblox.com/docs/reference/engine/classes/DataModel), this method
+  considers all ancestors up to and including the topmost one without a
+  [Parent](https://create.roblox.com/docs/reference/engine/classes/Instance#Parent).
 
-This method is useful for logging and debugging. You shouldn't attempt to parse the returned string for any useful operation; this method does not escape periods (or any other symbol) in object names. In other words, although its output often appears to be a valid Luau identifier, it is not guaranteed.
+This method is useful for logging and debugging. You shouldn't attempt to parse the returned string
+  for any useful operation; this method does not escape periods (or any other symbol) in object
+  names. In other words, although its output often appears to be a valid Luau identifier, it is not
+  guaranteed.
 
 Code Samples
 
 Instance:GetFullName
 
+This code sample demonstrates the behavior of [Instance:GetFullName()](https://create.roblox.com/doc
+  s/reference/engine/classes/Instance#GetFullName). It shows how the function behaves when called on
+  an object not in the DataModel hierarchy, and it also shows how the return value does not escape
+  special characters.
 
-[... middle omitted — see footer ...]
+```luau
+-- Create a simple hierarchy
+local model = Instance.new("Model")
+local part = Instance.new("Part")
+part.Parent = model
+local fire = Instance.new("Fire")
+fire.Parent = part
 
+print(fire:GetFullName()) --> Model.Part.Fire
+
+model.Parent = workspace
+
+print(fire:GetFullName()) --> Workspace.Model.Part.Fire
+
+part.Name = "Hello, world"
+
+print(fire:GetFullName()) --> Workspace.Model.Hello, world.Fire
+```
+
+Instance:GetFullName Lua Implementation
+
+```luau
+local function getFullName(object)
+	local result = object.Name
+	object = object.Parent
+	while object and object ~= game do
+		-- Prepend parent name
+		result = object.Name .. "." .. result
+		-- Go up the hierarchy
+		object = object.Parent
+	end
+	return result
+end
+
+print(getFullName(workspace.Camera)) --> Workspace.Camera
+```
+
+GetStyled
+
+Returns the styled or explicitly modified value of the specified property, or else the default
+  property value if it hasn't been styled/modified.
+
+Parameters
+
+| name:[string](https://create.roblox.com/docs/luau/strings) Name of the property to query. |
+|---|
+| selector:[string](https://create.roblox.com/docs/luau/strings)? Optional selector for the pseudo instance you are targeting on the instance. |
+
+Returns
+Variant
+
+The styled or explicitly modified value of the specified property, or else the default property
+  value if it hasn't been styled/modified.
+
+This method returns the styled or explicitly modified value of the specified property, or else the
+  default property value if it hasn't been styled/modified. This differs slightly from accessing the
+  property value directly, such as [GuiObject].Rotation, which returns the default or modified value
+  of the property.
+
+Code Samples
+
+Get Styled
+
+```luau
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local playerGui = player.PlayerGui
+local HUDContainer = playerGui:WaitForChild("HUDContainer")
+
+local coreSheet = ReplicatedStorage:FindFirstChild("CoreSheet")
+local rule = coreSheet:FindFirstChildWhichIsA("StyleRule")
+rule.Selector = "TextButton"
+
+-- Reference to a button
+local button = HUDContainer:FindFirstChildWhichIsA("TextButton")
+
+print(button:GetStyled("Rotation")) --> 0 (default value)
+print(button.Rotation) --> 0 (default value)
+
+-- Apply rotation through style rule property
+rule:SetProperty("Rotation", 30)
+
+print(button:GetStyled("Rotation")) --> 30 (styled value based on rule)
+print(button.Rotation) --> 0 (default value)
+
+-- Explicitly modify/override styled property
+button.Rotation = 45
+
+print(button:GetStyled("Rotation")) --> 45 (modified value)
+print(button.Rotation) --> 45 (modified value)
+```
+
+GetStyledPropertyChangedSignal
+
+Returns an event that fires when the given style property changes on the instance.
+
+Parameters
+
+| property:[string](https://create.roblox.com/docs/luau/strings) Name of the style property for which to listen for changes. |
+|---|
+
+Returns
+
+Event that fires when the given style property changes.
+
+This method returns an event that behaves exactly like the [StyledPropertiesChanged](https://create.
+  roblox.com/docs/reference/engine/classes/Instance#StyledPropertiesChanged) event, except that it
+  only fires when the given style property changes. It's generally a good idea to use this method
+  instead of a connection to [StyledPropertiesChanged](https://create.roblox.com/docs/reference/engi
+  ne/classes/Instance#StyledPropertiesChanged) with a function that checks the property name.
+  Subsequent calls to this method on the same object with the same property name return the same
+  event.
+
+Note that this event will not pass any arguments to a connected function, so the value of the
+  changed property must be read directly within a script.
+
+Code Samples
+
+Get Styled Property Changed Signal
+
+```luau
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+local playerGui = player.PlayerGui
+local HUDContainer = playerGui:WaitForChild("HUDContainer")
+local meterBar = HUDContainer.MeterBar
+
+local function stylePropertyChanged()
+	print("Style property changed!")
+end
+
+meterBar:GetStyledPropertyChangedSignal("AnchorPoint"):Connect(stylePropertyChanged)
+```
+
+Gets an array of all tags applied to the instance.
+
+Returns
+
+An array of strings, each representing a tag applied to the instance.
+
+This method returns an array of the tags applied to the given instance, as strings. You can add tags
+  either in Studio in the [Properties](https://create.roblox.com/docs/studio/properties) window or
+  at runtime with
+  [AddTag()](https://create.roblox.com/docs/reference/engine/classes/Instance#AddTag).
+
+This method is useful when you want to do something with multiple tags on an instance at once.
+  However, it is inefficient to use this method to check for the existence of a single tag; instead,
+  use [HasTag()](https://create.roblox.com/docs/reference/engine/classes/Instance#HasTag) to check
+  for a specific tag.
+
+HasTag
 
 Check whether the instance has a given tag.
 
@@ -11709,21 +12417,27 @@ Returns
 
 true if the instance has the given tag, false otherwise.
 
-This method returns true if the provided tag has been added to the object. You can add tags either in Studio in the [Properties](https://create.roblox.com/docs/studio/properties) window or at runtime with [AddTag()](https://create.roblox.com/docs/reference/engine/classes/Instance#AddTag).
+This method returns true if the provided tag has been added to the object. You can add tags either
+  in Studio in the [Properties](https://create.roblox.com/docs/studio/properties) window or at
+  runtime with [AddTag()](https://create.roblox.com/docs/reference/engine/classes/Instance#AddTag).
 
 IsAncestorOf
 
-Returns true if an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) is an ancestor of the given descendant.
+Returns true if an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) is
+  an ancestor of the given descendant.
 
 Code Samples
 
 Instance:IsAncestorOf()
 
-Demonstrates determining if one instance is the ancestor of another using [Instance:IsAncestorOf()](https://create.roblox.com/docs/reference/engine/classes/Instance#IsAncestorOf)
+Demonstrates determining if one instance is the ancestor of another using [Instance:IsAncestorOf()](
+  https://create.roblox.com/docs/reference/engine/classes/Instance#IsAncestorOf)
 
-Workspace and SpawnLocation are ancestors of the SpawnLocation's decal. Workspace is an ancestor of SpawnLocation.
+Workspace and SpawnLocation are ancestors of the SpawnLocation's decal. Workspace is an ancestor of
+  SpawnLocation.
 
-SpawnLocation and its decal are descendants of Workspace, not ancenstors. Decal is a descendant to SpawnLocation, not an ancestor.
+SpawnLocation and its decal are descendants of Workspace, not ancenstors. Decal is a descendant to
+  SpawnLocation, not an ancestor.
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11743,13 +12457,17 @@ print(decal:IsAncestorOf(spawnLocation))
 
 IsDescendantOf
 
-Returns true if an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) is a descendant of the given ancestor.
+Returns true if an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) is a
+  descendant of the given ancestor.
 
-Returns true if an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) is a descendant of the given ancestor.
+Returns true if an [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) is a
+  descendant of the given ancestor.
 
-Note that IsDescendantOf() cannot be used with a parameter of nil to check if an object has been removed.
+Note that IsDescendantOf() cannot be used with a parameter of nil to check if an object has been
+  removed.
 
-See also [Instance:IsAncestorOf()](https://create.roblox.com/docs/reference/engine/classes/Instance#IsAncestorOf).
+See also [Instance:IsAncestorOf()](https://create.roblox.com/docs/reference/engine/classes/Instance#
+  IsAncestorOf).
 
 Code Samples
 
@@ -11771,7 +12489,8 @@ print(part:IsDescendantOf(game))
 
 IsPropertyModified
 
-Returns true if the value stored in the specified property is not equal to the code-instantiated default.
+Returns true if the value stored in the specified property is not equal to the code-instantiated
+  default.
 
 Parameters
 
@@ -11782,13 +12501,32 @@ Returns
 
 Boolean indicating whether the property is modified from its code‑instantiated default.
 
-This method indicates whether a specific property has been modified from the code‑instantiated default. If called on an instance newly created via code ([Instance.new()](https://create.roblox.com/docs/reference/engine/datatypes/Instance#new)), this method will return false. If called on an object newly created by Studio workflows such as [Explorer](https://create.roblox.com/docs/studio/explorer) window insertion, the result may differ.
+This method indicates whether a specific property has been modified from the code‑instantiated
+  default. If called on an instance newly created via code
+  ([Instance.new()](https://create.roblox.com/docs/reference/engine/datatypes/Instance#new)), this
+  method will return false. If called on an object newly created by Studio workflows such as
+  [Explorer](https://create.roblox.com/docs/studio/explorer) window insertion, the result may
+  differ.
 
-For example, querying the [BackgroundColor3](https://create.roblox.com/docs/reference/engine/classes/TextLabel#BackgroundColor3) property of a [TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel) inserted via the [Explorer](https://create.roblox.com/docs/studio/explorer) will return true, but querying the same property of a [TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel) created through [Instance.new()](https://create.roblox.com/docs/reference/engine/datatypes/Instance#new) will return false, assuming no other changes were made to its [BackgroundColor3](https://create.roblox.com/docs/reference/engine/classes/TextLabel#BackgroundColor3).
+For example, querying the [BackgroundColor3](https://create.roblox.com/docs/reference/engine/classes
+  /TextLabel#BackgroundColor3) property of a
+  [TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel) inserted via the
+  [Explorer](https://create.roblox.com/docs/studio/explorer) will return true, but querying the same
+  property of a [TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel)
+  created through
+  [Instance.new()](https://create.roblox.com/docs/reference/engine/datatypes/Instance#new) will
+  return false, assuming no other changes were made to its [BackgroundColor3](https://create.roblox.
+  com/docs/reference/engine/classes/TextLabel#BackgroundColor3).
 
-Note that this method only returns useful results for services and user‑creatable instances. Return values for system‑populated properties of instances like [PackageLink](https://create.roblox.com/docs/reference/engine/classes/PackageLink) is undefined behavior.
+Note that this method only returns useful results for services and user‑creatable instances. Return
+  values for system‑populated properties of instances like
+  [PackageLink](https://create.roblox.com/docs/reference/engine/classes/PackageLink) is undefined
+  behavior.
 
-Also note that if this method returns true, styling will not affect the property because explicitly modifying a property takes precedence over styling it. To reset a property to its code‑instantiated default and allow styling on it, use [ResetPropertyToDefault()](https://create.roblox.com/docs/reference/engine/classes/Instance#ResetPropertyToDefault).
+Also note that if this method returns true, styling will not affect the property because explicitly
+  modifying a property takes precedence over styling it. To reset a property to its
+  code‑instantiated default and allow styling on it, use [ResetPropertyToDefault()](https://create.r
+  oblox.com/docs/reference/engine/classes/Instance#ResetPropertyToDefault).
 
 QueryDescendants
 
@@ -11806,18 +12544,36 @@ Instances
 
 An array of instances (empty if nothing matched the selector).
 
-This object method returns an array that contains all descendants of the object that match the provided selector string. selector can include multiple selectors and combinators to match characteristics such as the class name, instance name, and hierarchy relationships, as well as specific values of instance properties and attributes. The selector grammar is similar to the one used in [StyleRule](https://create.roblox.com/docs/reference/engine/classes/StyleRule), with only a few differences regarding which parts of the grammar are supported or not.
+This object method returns an array that contains all descendants of the object that match the
+  provided selector string. selector can include multiple selectors and combinators to match
+  characteristics such as the class name, instance name, and hierarchy relationships, as well as
+  specific values of instance properties and attributes. The selector grammar is similar to the one
+  used in [StyleRule](https://create.roblox.com/docs/reference/engine/classes/StyleRule), with only
+  a few differences regarding which parts of the grammar are supported or not.
 
 #### Selectors
 
-- ClassName — Matches instances of the specified class in a [Object:IsA()](https://create.roblox.com/docs/reference/engine/classes/Object#IsA) relationship.
-- .Tag — Matches instances tagged with a [CollectionService](https://create.roblox.com/docs/reference/engine/classes/CollectionService) tag.
-- #Name — Matches instances of a specific [Instance.Name](https://create.roblox.com/docs/reference/engine/classes/Instance#Name).
-- [property = value] — Matches instances which have the specified property and that property has the specified value. Boolean, number, and string values are supported. Letters, numbers, _, and - can be used without putting the value in quotation marks.
-- [$attribute] — Matches instances which have the specified [attribute](https://create.roblox.com/docs/studio/properties#instance-attributes) set.
-- [$attribute = value] — Matches instances which have the specified attribute and that attribute has the specified value. Same limitations apply as for property selectors. If you want to check for the absence of an attribute, do not query it as nil; instead use the :not pseudo‑class as in :not([$attribute]).
+- ClassName — Matches instances of the specified class in a
+  [Object:IsA()](https://create.roblox.com/docs/reference/engine/classes/Object#IsA) relationship.
+- .Tag — Matches instances tagged with a
+  [CollectionService](https://create.roblox.com/docs/reference/engine/classes/CollectionService)
+  tag.
+- #Name — Matches instances of a specific
+  [Instance.Name](https://create.roblox.com/docs/reference/engine/classes/Instance#Name).
+- [property = value] — Matches instances which have the specified property and that property has the
+  specified value. Boolean, number, and string values are supported. Letters, numbers, _, and - can
+  be used without putting the value in quotation marks.
+- [$attribute] — Matches instances which have the specified
+  [attribute](https://create.roblox.com/docs/studio/properties#instance-attributes) set.
+- [$attribute = value] — Matches instances which have the specified attribute and that attribute has
+  the specified value. Same limitations apply as for property selectors. If you want to check for
+  the absence of an attribute, do not query it as nil; instead use the :not pseudo‑class as in
+  :not([$attribute]).
 
-Selectors can also be combined. For example, Model.Apple[$Variety = Fuji][$Flavor = 4] will match instances which are a [Model](https://create.roblox.com/docs/reference/engine/classes/Model) tagged as Apple and which have a Variety attribute equal to Fuji as well as a Flavor attribute equal to 4.
+Selectors can also be combined. For example, Model.Apple[$Variety = Fuji][$Flavor = 4] will match
+  instances which are a [Model](https://create.roblox.com/docs/reference/engine/classes/Model)
+  tagged as Apple and which have a Variety attribute equal to Fuji as well as a Flavor attribute
+  equal to 4.
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11845,8 +12601,11 @@ print(Workspace:QueryDescendants("[$FuelCapacity = 75]"))
 Combinators let you mix basic selectors to match deeper hierarchy relationships.
 
 - > — Matches instances that are direct children of the previous filter matches.
-- >> — Matches instances that are descendants of the previous filter matches. This is the default first filter, meaning that SpotLight.Red is the same as >> SpotLight.Red.
-- , — Specifies a list of multiple independent selectors for the descendant query. Only elements matching the filter are placed in the returned array; nil will not be included for non‑matches in a query list.
+- >> — Matches instances that are descendants of the previous filter matches. This is the default
+  first filter, meaning that SpotLight.Red is the same as >> SpotLight.Red.
+- , — Specifies a list of multiple independent selectors for the descendant query. Only elements
+  matching the filter are placed in the returned array; nil will not be included for non‑matches in
+  a query list.
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11866,9 +12625,14 @@ print(Workspace:QueryDescendants("MeshPart.SwordPart, MeshPart[$OnFire = true]")
 
 #### Pseudo-class selectors
 
-- :not(complex-selector-list) — Allows selecting instances which do not match any of the selectors inside, effectively performing a negation of the selectors. Since the expression inside is a list of complex selectors, it's possible to filter based on multiple conditions.
-- :has(relative-selector-list) — Allows selecting instances based on which instances they contain inside. The selector list is evaluated relative to each instance.
-- :in-radius(studs, complex-selector-list) Selects instances within the specified number of studs. The selector list is evaluated against all instances matching the query. It's effectively evaluating a join.
+- :not(complex-selector-list) — Allows selecting instances which do not match any of the selectors
+  inside, effectively performing a negation of the selectors. Since the expression inside is a list
+  of complex selectors, it's possible to filter based on multiple conditions.
+- :has(relative-selector-list) — Allows selecting instances based on which instances they contain
+  inside. The selector list is evaluated relative to each instance.
+- :in-radius(studs, complex-selector-list) Selects instances within the specified number of studs.
+  The selector list is evaluated against all instances matching the query. It's effectively
+  evaluating a join.
 
 ```luau
 local Workspace = game:GetService("Workspace")
@@ -11908,12 +12672,9 @@ Parameters
 Returns
 ()
 
-This method removes a tag from an instance. It will not throw an error if the object does not have the tag. Successfully removing a tag will fire a signal created by [CollectionService:GetInstanceRemovedSignal()](https://create.roblox.com/docs/reference/engine/classes/CollectionService#GetInstanceRemovedSignal) with the given tag.
+This method removes a tag from an instance. It will not throw an error if the object does not have
+  the tag. Successfully removing a tag will fire a signal created by [CollectionService:GetInstanceR
+  emovedSignal()](https://create.roblox.com/docs/reference/engine/classes/CollectionService#GetInsta
+  nceRemovedSignal) with the given tag.
 
 Note that when tagging an instance, it's common...
-
-──────── [TRUNCATED] ────────
-Showing 33,517 chars (head) + 11,244 chars (tail) of 50,000 total clean characters.
-Full text saved to: ~/.hermes/profiles/0c57620ed75eb45fea695d30e306d8442ddb35928dfcda81a18a2aa49d996d19/cache/web/create.roblox.com-e452dccf37.md
-To read the omitted middle: read_file path="~/.hermes/profiles/0c57620ed75eb45fea695d30e306d8442ddb35928dfcda81a18a2aa49d996d19/cache/web/create.roblox.com-e452dccf37.md" offset=622 limit=200  (the file is the complete page; raise/lower offset to page through it).
-─────────────────────────────
