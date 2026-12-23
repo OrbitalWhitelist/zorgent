@@ -24,9 +24,15 @@ local ERRORS = {}
 local REMOTES_LOG = {}
 local INCOMING_CONNECTIONS = {}
 
+local WARN_COUNT = {}
+
 local function safe(label, fn, ...)
     return xpcall(fn, function(e)
-        warn("[ZG-Bridge] " .. label .. ": " .. tostring(e) .. "\n" .. debug.traceback(tostring(e), 2))
+        WARN_COUNT[label] = (WARN_COUNT[label] or 0) + 1
+        local c = WARN_COUNT[label]
+        if c == 1 or c % 20 == 0 then
+            warn("[ZG-Bridge] " .. label .. " #" .. c .. ": " .. tostring(e) .. "\n" .. debug.traceback(tostring(e), 2))
+        end
         return e
     end, ...)
 end
@@ -118,7 +124,10 @@ local function hookIncoming(remote)
     end
     safe("incoming-bind " .. remote.Name, function()
         INCOMING_CONNECTIONS[remote] = remote.OnClientEvent:Connect(function(...)
-            logRemote("in", remote, "OnClientEvent", argsToStr(...))
+            local okA, a = safe("spy-in-args", argsToStr, ...)
+            if okA then
+                safe("spy-in-log", logRemote, "in", remote, "OnClientEvent", a)
+            end
         end)
     end)
 end
@@ -191,7 +200,10 @@ local function setupHooks()
         local old = hookmetamethod(game, "__namecall", newcclosure(function(self, ...)
             local m = getnamecallmethod()
             if m == "FireServer" or m == "InvokeServer" then
-                logRemote("out", self, m, argsToStr(...))
+                local okA, a = safe("spy-out-args", argsToStr, ...)
+                if okA then
+                    safe("spy-out-log", logRemote, "out", self, m, a)
+                end
             end
             return old(self, ...)
         end))
@@ -215,11 +227,13 @@ local function telemetry()
 end
 
 local function cmdLoop()
+    local fails = 0
     while RUN do
         local src = safe("cmd-poll", function()
             return httpGet(BRIDGE .. "/zg/cmd")
         end)
         if src and #src > 0 then
+            fails = 0
             local fn, loadErr = loadstring(src)
             if not fn then
                 push(ERRORS, "cmd load error: " .. tostring(loadErr), 50)
@@ -230,17 +244,21 @@ local function cmdLoop()
                 end)
                 httpPostJson(BRIDGE .. "/zg/telemetry", encode({ type = "exec", ok = ok, result = valToStr(res), src = src }))
             end
+        elseif src == nil then
+            fails = fails + 1
         end
-        task.wait(2)
+        task.wait(fails > 0 and math.min(2 * fails, 30) or 2)
     end
 end
 
 local function teleLoop()
+    local fails = 0
     while RUN do
-        safe("telemetry-post", function()
+        local ok = safe("telemetry-post", function()
             httpPostJson(BRIDGE .. "/zg/telemetry", encode(telemetry()))
         end)
-        task.wait(CFG_POLL)
+        fails = ok and 0 or fails + 1
+        task.wait(fails > 0 and math.min(CFG_POLL * fails, 60) or CFG_POLL)
     end
 end
 
