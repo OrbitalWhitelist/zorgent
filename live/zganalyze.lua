@@ -8,10 +8,11 @@ local LocalPlayer = Players.LocalPlayer
 
 local CFG = (typeof(getgenv) == "function" and getgenv().ZG_CFG) or {}
 local CFG_RECON = CFG.recon ~= false
-local CFG_SPY_OUT = CFG.spy_out ~= false
-local CFG_BIND_IN = tonumber(CFG.bind_incoming) or 60
+local CFG_SPY_OUT = CFG.spy_out == true
+local CFG_BIND_IN = tonumber(CFG.bind_incoming) or 0
 local CFG_POLL = tonumber(CFG.poll) or 5
 local CFG_CMD = CFG.cmd ~= false
+local CFG_SPY_OUT = CFG.spy_out == true
 
 if getgenv().ZG_BRIDGE_LOADED then
     warn("[ZG-Bridge] sudah jalan, skip")
@@ -321,6 +322,49 @@ local function antiAdonis()
     end)
 end
 
+local function doStructure()
+    local out = { nilInstances = {}, scripts = {}, sourceCapable = false }
+    safe("getnilinstances", function()
+        if getnilinstances then
+            for _, d in ipairs(getnilinstances()) do
+                if #out.nilInstances < 120 then
+                    out.nilInstances[#out.nilInstances + 1] = { name = d.Name, class = d.ClassName }
+                else
+                    out.nilTruncated = true
+                end
+            end
+            out.nilCount = #getnilinstances()
+        end
+    end)
+    safe("source-capable", function()
+        local ls = LocalPlayer and LocalPlayer:FindFirstChildOfClass("PlayerScripts")
+        local probe = ls and ls:FindFirstChildOfClass("LocalScript") or game:GetService("ReplicatedStorage"):FindFirstChildOfClass("ModuleScript")
+        if probe then
+            local okS = pcall(function()
+                return #tostring(probe.Source) > 0
+            end)
+            out.sourceCapable = okS or (typeof(decompile) == "function")
+        end
+    end)
+    safe("script-inventory", function()
+        local containers = { LocalPlayer and LocalPlayer:FindFirstChildOfClass("PlayerScripts"), game:GetService("ReplicatedStorage"), game:GetService("ReplicatedFirst") }
+        for _, c in ipairs(containers) do
+            if c then
+                for _, d in ipairs(c:GetDescendants()) do
+                    if d:IsA("LocalScript") or d:IsA("ModuleScript") or d:IsA("Script") then
+                        if #out.scripts < 150 then
+                            out.scripts[#out.scripts + 1] = { path = d:GetFullName(), class = d.ClassName }
+                        else
+                            out.scriptsTruncated = true
+                        end
+                    end
+                end
+            end
+        end
+    end)
+    return out
+end
+
 local main = {}
 function main.run()
     if CFG.adonis == true then
@@ -349,6 +393,9 @@ function main.run()
     if CFG_CMD then
         task.spawn(cmdLoop)
     end
+    safe("structure-post", function()
+        httpPostJson(BRIDGE .. "/zg/telemetry", encode({ type = "structure", data = doStructure() }))
+    end)
     task.spawn(teleLoop)
 end
 
