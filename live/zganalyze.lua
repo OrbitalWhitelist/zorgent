@@ -237,10 +237,10 @@ end
 local function cmdLoop()
     local fails = 0
     while RUN do
-        local src = safe("cmd-poll", function()
+        local okC, src = safe("cmd-poll", function()
             return httpGet(BRIDGE .. "/zg/cmd")
         end)
-        if src and #src > 0 then
+        if okC and type(src) == "string" and #src > 0 then
             fails = 0
             local fn, loadErr = loadstring(src)
             if not fn then
@@ -262,10 +262,15 @@ end
 local function teleLoop()
     local fails = 0
     while RUN do
-        local ok = safe("telemetry-post", function()
+        local ok, err = safe("telemetry-post", function()
             httpPostJson(BRIDGE .. "/zg/telemetry", encode(telemetry()))
         end)
-        fails = ok and 0 or fails + 1
+        if not ok then
+            push(ERRORS, "tele-loop: " .. tostring(err), 50)
+            fails = fails + 1
+        else
+            fails = 0
+        end
         task.wait(fails > 0 and math.min(CFG_POLL * fails, 60) or CFG_POLL)
     end
 end
@@ -397,6 +402,17 @@ function main.run()
         httpPostJson(BRIDGE .. "/zg/telemetry", encode({ type = "structure", data = doStructure() }))
     end)
     task.spawn(teleLoop)
+    task.spawn(function()
+        task.wait(8)
+        safe("diag-post", function()
+            httpPostJson(BRIDGE .. "/zg/telemetry", encode({
+                type = "diag",
+                loopsAlive = true,
+                console = CONSOLE,
+                errors = ERRORS,
+            }))
+        end)
+    end)
 end
 
 safe("main", main.run)
