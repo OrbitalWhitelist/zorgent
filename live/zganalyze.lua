@@ -311,7 +311,7 @@ end
 
 local main = {}
 function main.run()
-    if CFG.adonis ~= false then
+    if CFG.adonis == true then
         antiAdonis()
     end
     setupHooks()
