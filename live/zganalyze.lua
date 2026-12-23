@@ -134,14 +134,21 @@ end
 
 local function doRecon()
     local info = {
-        placeId = game.PlaceId,
-        jobId = game.JobId,
+        placeId = 0,
+        jobId = "",
         player = LocalPlayer and LocalPlayer.Name or "?",
-        userId = LocalPlayer and LocalPlayer.UserId or 0,
-        client = RunService:IsClient(),
-        server = RunService:IsServer(),
+        userId = 0,
+        client = true,
+        server = false,
         executor = "unknown",
     }
+    safe("info-basic", function()
+        info.placeId = game.PlaceId
+        info.jobId = game.JobId
+        info.userId = LocalPlayer.UserId
+        info.client = RunService:IsClient()
+        info.server = RunService:IsServer()
+    end)
     safe("identifyexecutor", function()
         if identifyexecutor then
             info.executor = tostring(identifyexecutor())
@@ -294,6 +301,11 @@ local function antiAdonis()
                 end
             end
         end
+        if not (_x and _y) then
+            setthreadidentity(7)
+            print("[ZG-Bridge] bukan pola Adonis (Detected=" .. tostring(_x ~= nil) .. " Kill=" .. tostring(_y ~= nil) .. "), tidak meng-hook apa pun")
+            return
+        end
         if _x then
             local _oinfo = getrenv().debug.info
             hookfunction(getrenv().debug.info, newcclosure(function(...)
@@ -317,13 +329,15 @@ function main.run()
     setupHooks()
     local info, remotes = { remoteCount = 0, executor = "n/a", recon = CFG_RECON }, {}
     if CFG_RECON then
-        local i2, r2 = doRecon()
-        info, remotes = i2, r2
-        local idx = 0
-        for _, r in ipairs(remotes) do
-            idx = idx + 1
-            if idx >= CFG_BIND_IN then break end
-            bindRemoteByPath(r.name)
+        local okR, i2, r2 = safe("doRecon", doRecon)
+        if okR then
+            info, remotes = i2, r2
+            local idx = 0
+            for _, r in ipairs(remotes) do
+                idx = idx + 1
+                if idx >= CFG_BIND_IN then break end
+                bindRemoteByPath(r.name)
+            end
         end
     else
         warn("[ZG-Bridge] recon=off (stealth) — tunggu cmd dari agent")
