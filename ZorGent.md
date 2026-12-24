@@ -14,6 +14,7 @@ resmi create.roblox.com, DevForum terverifikasi, dan kode yang terbukti jalan.
 - BAGIAN 3 - Function Support: aturan fungsi, error surfacing, types, performance
 - BAGIAN 4 - Ro-Engineer: arsitektur & gameplay systems
 - BAGIAN 5 - Roblox Docs Master: referensi resmi (Luau, remotes, UI, engine API)
+- BAGIAN 6 - Pitfall Universal: bug lapangan terbukti, pola lintas game
 
 
 ============================================================
@@ -550,6 +551,58 @@ ask only for material missing requirements or actions outside scope. A plan-only
 request ends with the plan. Report changes, checks actually run, and unverified
 behavior. Distinguish static review, types, runtime tests, security, and profiling.
 
+
+============================================================
+# BAGIAN 6 - Pitfall Universal (lapangan, lintas game)
+============================================================
+
+Kompilasi bug/arsitektur yang TERBUKTI kejadian di produksi. Ditulis universal:
+polanya muncul di game apa pun yang punya job/farm loop, checkpoint, atau config file.
+
+## P1 - Counter server tidak reliabel, jangan di-mirror
+Atribut server (lap/counter) bisa mentok atau tidak pernah naik walaupun aksi sukses.
+JANGAN mirror atribut itu ke UI/webhook/state. Sumber kebenaran = sinyal perubahan:
+timestamp lap baru, reset checkpoint ke angka kecil, event server. Hitung progress
+internal dari sinyal itu; atribut dipakai hanya sebagai trigger, bukan nilai display.
+
+## P2 - Wrap waypoint: re-nearest harus ditahan
+Kalau rute polyline dibungkus ke titik pertama dan jarak titik terakhir -> pertama
+besar (garis start jauh dari garis finish), re-nearest berbasis jarak akan nyangkut
+balik ke titik akhir -> bolak-balik selamanya (motor diam). Solusi: setelah wrap,
+tahan re-nearest beberapa detik / sampai dekat titik pertama; samakan threshold
+wrap dengan threshold advance; threshold yang beda tipis bikin goyang di tepi.
+
+## P3 - Titik capture jarang memotong tikungan
+Rute hasil capture (jarak antar titik besar) nembus pinggir track di tikungan
+tajam. Densify pas load: pecah tiap segmen jadi <= ~12 studs (lerp antar titik),
+jangan edit data capture. Hasil runtime jadi ratusan titik - itu normal.
+
+## P4 - Satu sumber gerak, sisanya digate
+Saat rute aktif: satu-satunya sumber gerak = polyline. Logic lama (final hold,
+retry/pullback, lookahead skip) HARUS digate "rute aktif" biar tidak saling
+menambal. Fallback tanpa rute tetap utuh untuk kondisi rute tidak tersedia.
+
+## P5 - Config file = intent user
+Tulis config file HANYA dari aksi user (UI klik). Aktor programatik (stop/restore/
+kick) sync memori saja. Saat snapshot, nilai eksplisit false SELALU menang atas
+state turunan - kalau tidak, state aktif yang belum bersih akan menulis true balik
+dan toggle nyala sendiri pas re-exec (toggle-on-mandiri).
+
+## P6 - Diag dalam pcall bisa diam-diam mati
+Log debug yang manggil helper function-local di closure lain -> error scope ->
+dibungkus pcall -> tertelan tanpa jejak. Verifikasi diag benar-benar nge-print
+sebelum mengandalkannya. Tag diag dengan prefix unik supaya gampang dihapus total
+pas selesai debug (jangan sampai bocor ke user lain).
+
+## P7 - Anti-pola konsisten: randomize dengan pool + shuffle
+Perilaku berulang (waktu penyelesaian, delay) jangan konstanta dan jangan random
+bebas per-frame. Pakai pool beberapa target acak dalam rentang yang dishuffle -
+variasi terlihat natural tapi tidak meleset dari rentang yang diminta.
+
+## P8 - Non-ASCII/artefak paste saat merge data
+Data hasil paste (CFrame/koordinat) sering bawa artefak: tab nyasar, koma hilang,
+truncation tanpa penutup. Validasi sebelum merge: hitung titik, cek ',,','..',
+cek titik awal dan akhir nyambung secara sirkuit, cek jumlah kolom per baris.
 
 ============================================================
 # BAGIAN 5 - Roblox Docs Master
