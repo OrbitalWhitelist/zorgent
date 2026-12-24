@@ -14766,3 +14766,25 @@ This method removes a tag from an instance. It will not throw an error if the ob
   nceRemovedSignal) with the given tag.
 
 Note that when tagging an instance, it's common...
+
+============================================================
+## BAGIAN 7 - Protokol Recon Full-Coverage (loader v2.2)
+============================================================
+1. Identitas sesi WAJIB diverifikasi tiap batch dari telemetry FRESH, bukan
+   diasumsikan dari batch sebelumnya. Batch tanpa env/summary meta = identitas
+   tidak diketahui, tidak boleh dilabeli.
+2. Cakupan scan: GetDescendants penuh dari ReplicatedStorage, PlayerScripts,
+   PlayerGui (+ StarterGui/StarterPlayerScripts/ReplicatedFirst/Pack). Ingat
+   PlayerGui juga berisi LocalScript - jangan hanya baca struktur widget.
+3. getnilinstances() selalu dicek: sering berisi anticheat, konektor, class
+   scripts yang sudah disconnect dari tree. Script nil didump dengan tag
+   NIL-INSTANCE, objek nil dicatat sebagai nilClasses.
+4. GUI map: semua ScreenGui dicatat (nama, jumlah elemen, Enabled) supaya
+   agent tahu surface UI game.
+5. Attributes/properties: GetAttributes dari kontainer + nil instances
+   ditumpuk ke meta (sering berisi flag server-side yang tidak ada di script).
+6. Link graph: setiap payload script bawa field requires (hasil scan
+   require(...) di source) - agent menyusun koneksi antar script dari situ,
+   bukan menebak dari nama file.
+7. Setelah dump: susun peta require + remote usage, identifikasi modul inti,
+   baru bedah. Dump mentah tanpa peta = recon setengah jadi.
