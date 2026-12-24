@@ -114,7 +114,7 @@ Semua fungsi di bawah adalah TOOL UMUM; probe dulu (`rawget(getgenv(), "X") or r
 
 ## 4. Sink pipeline (JALUR A)
 - Server sink sederhana (http.server + tunnel) dengan inject URL ke script (placeholder dari Host header) supaya loadstring tidak stale.
-- Payload dump 3 bentuk, server WAJIB handle ketiganya: `{name, class, source}` -> `.lua`; `{name, class, bytecode_b64}` -> `.luac.b64`; lainnya -> `meta.json`. Uji loopback ketiga bentuk SEBELUM dipakai. PASCA-BATCH WAJIB audit coverage: enumerate .luac.b64 tanpa pasangan decompile, batch-decompile server-side (POST octet-stream, rate 60/mnt), ulang sampai 0 missing - keputusan tidak boleh dari sampel.
+- Payload dump 3 bentuk, server WAJIB handle ketiganya: `{name, class, source}` -> `.lua`; `{name, class, bytecode_b64}` -> `.luac.b64`; lainnya -> `meta.json`. Uji loopback ketiga bentuk SEBELUM dipakai. PASCA-BATCH WAJIB audit coverage: enumerate .luac.b64 tanpa pasangan decompile, batch-decompile server-side (POST octet-stream, rate 60/mnt), ulang sampai 0 missing - keputusan tidak boleh dari sampel. IDENTITAS SESI: catat placeId/gameId/jobId + identifyexecutor() ke sink, bandingkan placeId antar batch (game beda = konteks beda, nama game resolve via API Roblox). KEMAMPUAN EXECUTOR: jangan paksa fungsi yang ga ada, jangan probing in-game berisiko - rawget existence check (pasif) lalu konfirmasi user atau riset UNC/sUNC dari sumber jelas ber-provenance.
 - GET endpoint whitelist per filename; file baru wajib ditambahkan + restart proses server dengan kill PID spesifik (jangan blanket-kill).
 - Tunnel ephemeral tapi sering survive restart server — cek URL lama dulu.
 - Test di game bersama user sebelum share — jangan anggap loader benar dari bacaan kode.

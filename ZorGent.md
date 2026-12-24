@@ -616,6 +616,19 @@ gameplay (controller/panel/route), vendor dan engine CorePackages disingkirkan.
 Aturan induk: keputusan penting tidak boleh diambil dari sampel - hitung dulu,
 baru simpulkan.
 
+## P10 - Identitas sesi & kemampuan executor
+Sebelum eksekusi apa pun: catat placeId/gameId/jobId (game.PlaceId/GameId/JobId)
+dan identifyexecutor(), kirim ke sink. Bandingkan placeId dengan batch/project
+sebelumnya - game berbeda = konteks berbeda, asumsi project lama tidak boleh
+dibawa. Nama game di-resolve server-side lewat API Roblox
+(universes/v1/places/{id}/universe), bukan ditebak dari isi script.
+Kemampuan executor: JANGAN paksa fungsi yang tidak ada (performa turun/crash)
+dan JANGAN probing berisiko in-game (bisa memicu deteksi game). Cek keberadaan
+fungsi via rawget (pasif, aman), lalu konfirmasi ke user ATAU riset level
+UNC/sUNC executor dari sumber jelas (changelog executor, dokumentasi sUNC)
+dengan provenance tercatat. Sniffing keberadaan = aman; memanggil fungsi
+"cuma buat tes" = tidak.
+
 ============================================================
 # BAGIAN 5 - Roblox Docs Master
 ============================================================
