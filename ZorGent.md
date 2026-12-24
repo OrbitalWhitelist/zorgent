@@ -604,6 +604,18 @@ Data hasil paste (CFrame/koordinat) sering bawa artefak: tab nyasar, koma hilang
 truncation tanpa penutup. Validasi sebelum merge: hitung titik, cek ',,','..',
 cek titik awal dan akhir nyambung secara sirkuit, cek jumlah kolom per baris.
 
+## P9 - Audit coverage pasca-dump, jangan menyimpulkan dari sampel
+Setiap batch dump WAJIB diaudit: hitung berkas bytecode (source nil -> .luac.b64)
+yang TIDAK punya pasangan hasil decompile. Klaim "decompiler tidak dibutuhkan"
+hanya sah setelah audit 100% file, bukan dari beberapa sampel. Berkas bytecode
+bukan noise - sering justru script inti yang diproteksi dev. Alur wajib:
+enumerate .luac.b64 tanpa pasangan -> batch decompile server-side (POST raw
+bytecode octet-stream ke API decompiler, rate-limit 60/menit, jeda ~1.3s per
+file) -> simpan berdampingan -> ulang audit sampai 0 missing. Prioritas: script
+gameplay (controller/panel/route), vendor dan engine CorePackages disingkirkan.
+Aturan induk: keputusan penting tidak boleh diambil dari sampel - hitung dulu,
+baru simpulkan.
+
 ============================================================
 # BAGIAN 5 - Roblox Docs Master
 ============================================================
