@@ -14820,3 +14820,20 @@ Note that when tagging an instance, it's common...
 ## 8.5 Agent-generated features (dari reasoning logic game)
 - Agent boleh BIKIN FITUR SENDIRI tanpa masukan user, dari logic game yang dianalisis: setelah recon, usulkan fitur yang system game support (attribute client, config bawaan, event resmi) dan buktikan dari decompiled code sebelum implement.
 - Kontra: agent reasoning lemah + user ga paham struktur game = muter-muter. Solusi: agent WAJIB menjelaskan temuan struktural ke user dengan bahasa sederhana (explain-then-confirm loop, bukan silent trial-error).
+
+# BAGIAN 9 - Pipeline Dump Brutal (fire-and-forget) + Warp ID Attribute
+
+## 9.1 Warp channel ID = attribute server
+- Channel ID Warp DIPASANG SERVER sebagai attribute di remote Reliable: `Reliable:SetAttribute("NamaChannel", id)` - sekali per SERVER session. Byte bisa beda antar server (48 -> 51 -> 13 terbukti) tapi STABIL saat rejoin ke server yang sama.
+- Resolve runtime: `local id = Reliable:GetAttribute("NamaChannel")` lalu `Reliable:FireServer(buffer.fromstring(string.char(id)), payload)`. JANGAN hardcode byte. Wrapper `Warp.Client(...):Fire()` sebagai fallback saja (queue/ratelimit client bisa gagal senyap); `wc.id` berisi byte id yang bisa dipakai raw.
+- Area spawn kendaraan bisa divalidasi client (VehicleUtils "Invalid area: X") - daftar area resmi ada di SpawnClient.Config (mis. Dealership/Customization). Kalau area spied ditolak, coba bergilir daftar resmi sampai motor muncul.
+- Jangan skip spawn karena "model lama masih ada di folder" - bangkai motor hancur = false positive.
+
+## 9.2 Dump brutal fire-and-forget
+- USER BOLEH TINGGALKAN GAME setelah upload selesai: decompile lanjut di server agent, bukan di Roblox.
+- In-game cepat: SOURCE dulu (instant), sisanya getscriptbytecode b64; luacid runtime di-game DIBUANG (sumber lambat). Batch 10 item/POST + jeda 0.1s -> ribuan file selesai menit.
+- RESUME: tiap batch sukses -> appendfile progress (daftar path) di executor workspace; exec ulang = skip yang sudah terkirim. Dedupe 2 lapis: resume-set in-game + md5 manifest worker server.
+- Enumerasi: SEMUA kontainer (PlayerScripts/PlayerGui/ReplicatedStorage/workspace/StarterPlayer/StarterGui/Lighting) + getnilinstances, NOL FILTER UKURAN.
+- PELAJARAN P9 baru: filter ukuran dump = blindspot (file kecil sering berisi logic: Config/Constants/Utils). Coverage diukur enumerasi penuh vs list terkirim 1:1 - bukan dari subset.
+- Worker server agent: watch folder dump -> decode b64 -> POST luacid octet-stream (retry exponential) -> simpan .lua + manifest md5. User tanya progres ke agent tanpa buka Roblox.
+- Batas chat-only agent (tanpa execution env): ga bisa decompile sendiri; butuh user ferry file. Pipeline penuh hanya jalan di agent bersandbox.
