@@ -14835,7 +14835,7 @@ Berlaku untuk game apapun yang memakai framework network multiplexer (Warp, Byte
 ## 9.2 Dump brutal fire-and-forget (agent + executor)
 - USER BOLEH TINGGALKAN GAME setelah upload selesai: decompile/analisis lanjut di server agent, bukan di Roblox. In-game cuma capture tercepat.
 - In-game cepat: SOURCE dulu (instant), sisanya getscriptbytecode b64; runtime decompiler in-game DIBUANG (sumber lambat). Batch N item/POST + jeda kecil -> ribuan file selesai menit.
-- Base64: JANGAN asumsi satu API - fallback chain antar executor (HttpService:Base64Encode -> crypt.base64encode -> base64.encode -> custom pure-lua) dan WAJIB dipcall.
+- Base64 executor: yang benar = `crypt.base64encode` (standar sunc/executors). HttpService TIDAK punya Base64Encode - dan indexing member ga ada di HttpService MALAH THROW (bukan nil), jadi jangan coba-coba. Cek keberadaan via type(crypt)=="table" dulu, tanpa pcall.
 - RESUME: tiap batch sukses -> appendfile progress (daftar path) di executor workspace; exec ulang = skip yang sudah terkirim. Dedupe 2 lapis: resume-set in-game + md5 manifest worker server.
 - Enumerasi: SEMUA kontainer game + getnilinstances, SEMUA LocalScript/ModuleScript, NOL FILTER UKURAN.
 - PELAJARAN P9: filter ukuran dump = blindspot (file kecil sering berisi logic: Config/Constants/Utils). Coverage diukur enumerasi penuh vs list terkirim 1:1 - bukan dari subset.
