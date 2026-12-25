@@ -14788,3 +14788,35 @@ Note that when tagging an instance, it's common...
    bukan menebak dari nama file.
 7. Setelah dump: susun peta require + remote usage, identifikasi modul inti,
    baru bedah. Dump mentah tanpa peta = recon setengah jadi.
+
+# BAGIAN 8 - Techniques Lapangan: Fisika, Ragdoll, UI, Workflow Farm
+
+## 8.1 Ragdoll & crash detection (gerak fisika kendaraan)
+- Sebelum terbang/drive via velocity (vfly-style), GREP dumps untuk sistem ragdoll: Ragdoll* (Config/Signal/Rig), DeathWobble, Burnout* - game racing modern punya detektor crash.
+- Trigger umum (terbukti di RagdollConfig TR Legacy): deceleration kagetan (CRASH_DECEL studs/s2, CRASH_MIN_SPEED), barrier hit (BARRIER_SPEED_WRECKED). CFrame teleport & lerp agresif melampauinya -> karakter terlepas seat / ragdoll.
+- Kill-switch resmi sering ada: attribute global (mis. ReplicatedStorage:SetAttribute("RagdollEnabled", false)) dicek IsEnabled() client-side + humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll/FallingDown, false).
+- Pola gerak aman: BodyVelocity (MaxForce besar) + BodyGyro (P~100000, D~5000) di SeatPart kendaraan (BUKAN HRP) -> karakter ikut via SeatWeld. Velocity di-lerp halus (akselerasi di bawah threshold crash, k=dt*0.5 terbukti; dt*4 -> ragdoll). Stop: lerp ke 0 bertahap baru Destroy.
+- JANGAN anchor part kendaraan/karakter: anchor motong SeatWeld -> karakter hantu jalan sendiri, motor ditinggal.
+- Raycast tanah WAJIB exclude seluruh parent chain kendaraan (while up and up ~= workspace) - cuma exclude 1 model masih kena part sendiri -> clamp tanah terus dorong naik ke langit.
+- Ghost approach: CanCollide KENDARAAN tetap ON (biar trigger gerbang/checkpoint), matikan CanCollide hanya part lain (karakter).
+
+## 8.2 NexusUI (OrbitalWhitelist/Nexus-UI) API benar
+- NL:CreateWindow({ Title, Size = Vector2.new(w,h), Keybind }) - TIDAK ada :Window() / SizeUi.
+- win:Tab(nama, icon) POSITIONAL (bukan table); tab:Section(teks) positional.
+- Toggle & Slider ada di TAB, BUKAN di Section: tab:Toggle({Name, Default, Callback}), tab:Slider({Name, Min, Max, Default, Increment, Callback}).
+- Icon valid (dari DDS): info, chart-column, wheat, trophy, motorbike, map-pin, users, settings. Icon asing bisa error.
+- Bungkus pcall dengan RETURN error value lalu warn - pcall tanpa err print = UI blank tanpa jejak.
+- UI otonom (toggle/slider) taruh di paling atas script sebelum logic sesi/sessionId - kalau di dalam branch, UI baru muncul saat branch terpenuhi.
+
+## 8.3 Urutan wajib saat user lapor physics bug
+- SEBELUM brute-force mode gerak: GREP dumps untuk code fisika terkait (pola nama: Ragdoll*, DeathWobble, Burnout, *Feel, crash detector, *Resistance, *Hold, PhysicsConfig, MovementConfig). Jawaban "ada logic resmi" (config/attribute kill-switch) jauh lebih terkonfirmasi daripada eksperimen CFrame berulang.
+- Deteksi jenis game (kendaraan/fighting/parkour dll) dari dumps dulu, lalu cari SISTEM fisika yang khas jenis itu. Contoh "race/motor" di referensi = CONTOH, bukan syarat; prinsip berlaku untuk sistem fisika apapun.
+
+## 8.4 Deep-analyze hierarchy DULU sebelum nulis farm (visualisasi utama)
+- User preference eksplisit: visualisasikan dulu MAU BIKIN APA (flow 1-2 kalimat + langkah), baru bedah game untuk tiap langkah, baru nulis. Jangan coding dulu analyzing belakangan.
+- Farm kompleks = fase-fase yang masing-masing harus di-recon. Pola umum: masuk ke sistem (duduk/spawn/trigger) -> cek/siapkan state milik player -> jalankan aktivitas via flow resmi game (remote/config) -> watchdog (STALL DETECTOR: ga gerak >N detik -> re-init), limit waktu acak per aktivitas, fallback manual tracking.
+- Contoh konkrit farm kendaraan: auto-duduk motor; auto cek/spawn motor; auto race (ke area race, start via remote, checkpoint, stall detector, limit waktu acak ala DDS, fallback manual CFrame).
+
+## 8.5 Agent-generated features (dari reasoning logic game)
+- Agent boleh BIKIN FITUR SENDIRI tanpa masukan user, dari logic game yang dianalisis: setelah recon, usulkan fitur yang system game support (attribute client, config bawaan, event resmi) dan buktikan dari decompiled code sebelum implement.
+- Kontra: agent reasoning lemah + user ga paham struktur game = muter-muter. Solusi: agent WAJIB menjelaskan temuan struktural ke user dengan bahasa sederhana (explain-then-confirm loop, bukan silent trial-error).
